@@ -1,0 +1,119 @@
+% Osama Atta's resume (the web copy: never add a phone number, this repo is public).
+% Build with XeLaTeX. See README.md in this folder.
+\documentclass[10pt]{article}
+\usepackage[letterpaper,left=30.24bp,right=30.24bp,top=20bp,bottom=14bp]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks,pdftitle={Osama Atta - Resume},pdfauthor={Osama Atta}]{hyperref}
+
+\setmainfont{Noto Sans}
+% Icons: found by file name in a full TeX Live or Overleaf, by font name when installed on the system.
+\IfFontExistsTF{FontAwesome.otf}{\newfontfamily\iconfont{FontAwesome.otf}}{\newfontfamily\iconfont{FontAwesome}}
+\newcommand{\icon}[1]{{\iconfont\symbol{"#1}}}
+
+\definecolor{accent}{RGB}{20,95,145}
+\newcommand{\body}{\fontsize{9.27bp}{10.7bp}\selectfont}
+\newcommand{\titlesize}{\fontsize{10.76bp}{12bp}\selectfont}
+\newcommand{\sep}{ {\color{accent}|} }  % between contact details
+\newcommand{\I}{ | }                    % between skills
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\tabcolsep}{0pt}
+\raggedbottom
+\hyphenpenalty=10000
+\emergencystretch=2em
+
+% \section*{Title} with a rule under it
+\newcommand{\heading}[1]{\par\vspace{3.4bp}%
+  {\titlesize\bfseries\scshape\color{accent}#1\par}\nobreak\vspace{-7.4bp}%
+  {\color{accent}\rule{\linewidth}{0.4bp}\par}\nobreak\vspace{2.4bp}}
+% \entry{left}{right}: company, degree or project
+\newcommand{\entry}[2]{{\titlesize\bfseries\hspace*{4bp}#1\hfill{\body\bfseries #2}\par}}
+% \role{title}{dates}
+\newcommand{\role}[2]{\vspace{2.8bp}{\body\hspace*{10bp}{\bfseries\itshape #1}\hfill{\itshape #2}\par}\vspace{2bp}}
+% \school{left}{right}
+\newcommand{\school}[2]{{\body\itshape\hspace*{10bp}#1\hfill #2\par}}
+\newcommand{\skill}[2]{\makebox[89.8bp][r]{\bfseries #1}\hspace{7.8bp}#2\par\vspace{1.1bp}}
+\newlist{points}{itemize}{1}
+\setlist[points]{label={\color{accent}•},leftmargin=14bp,labelwidth=5bp,labelsep=4.6bp,
+  itemsep=0.5bp,topsep=0pt,parsep=0pt,partopsep=0pt}
+
+\begin{document}\body
+\begin{center}
+  \vspace*{-4bp}
+  {\fontsize{21.92bp}{22bp}\selectfont\color{accent}Osama Atta\par}\vspace{-10bp}
+  {\fontsize{12.95bp}{21bp}\selectfont\color{accent}Full-Stack Software Engineer\par}
+  \vspace{2bp}
+  \href{mailto:osama.obeid@hotmail.com}{osama.obeid@hotmail.com}\sep Omaha, NE, USA (Open to Remote \& Relocation)\par
+  \icon{F0AC} \href{https://oatta.dev}{oatta.dev}\sep
+  \icon{F092} \href{https://www.github.com/osama-atta}{www.github.com/osama-atta}\sep
+  \icon{F08C} \href{https://www.linkedin.com/in/osama-atta3}{www.linkedin.com/in/osama-atta3}\par
+  \vspace{-10bp}
+\end{center}
+
+\heading{Professional Summary}
+{\leftskip=12bp
+Full-stack engineer with five years at Union Pacific building and modernizing enterprise Java applications with Jakarta EE, Spring/Spring Boot, and Maven. Experienced in REST API development, framework and platform migrations, Kubernetes deployments, and production on-call support at 99.94\% uptime. Built an AI-powered payment extraction app and evaluated spec-driven AI development (OpenSpec) for team adoption, backed by an AI certificate.\par}
+
+\heading{Skills}
+\skill{Languages}{Java\I TypeScript\I JavaScript\I SQL\I Python (FastAPI)\I C\I HTML/CSS}
+\skill{Back End \& Data}{Spring/Spring Boot\I Jakarta EE\I JMS\I JDBC\I REST APIs\I Microservices\I Oracle\I MySQL\I Liquibase}
+\skill{Front End \& Mobile}{Angular\I React/Next.js\I Tailwind CSS\I Android}
+\skill{Testing \& Process}{Robot Framework\I Playwright\I JUnit\I Mockito\I TestNG\I Jasmine\I Agile/Scrum}
+\skill{Build \& DevOps}{Maven (parent POMs, BOMs, plugins)\I Git\I GitHub Actions\I Jenkins\I CI/CD\I Docker}
+\skill{Cloud \& Platform}{Kubernetes\I AWS Amplify\I Linux/Unix\I Raspberry Pi\I ESP32}
+\skill{AI}{AI Integration\I AI-Assisted Development\I Spec-Driven Development (OpenSpec)\I PyTorch}
+
+\heading{Experience}
+\entry{Union Pacific Railroad}{Oct 2021 – Present\sep Omaha, NE}
+\role{Senior Project Engineer - FinTech}{Dec 2025 – Present}
+\begin{points}
+  \item Modernized accounts receivable and payable applications by upgrading Java 8 to Java 17 and Spring Boot, migrating javax to Jakarta EE, and replacing JMS messaging with HTTP service calls; remediated CVEs and simplified Maven parent POMs.
+  \item Built an AI-powered Java/Spring application that extracts check payment data from customer emails and applies it to accounts receivable, improving read accuracy by 5\% over the legacy system and flagging exceptions for manual review.
+  \item Built a full-stack Java/Spring and TypeScript/Angular web application with RESTful APIs and an Oracle back-end, giving the marketing team a validated, self-service way to maintain marketing dimensions previously handled via manual requests.
+  \item Built a test automation project that fully automates the FinTech QA process using Robot Framework and Playwright.
+  \item Evaluated OpenSpec, a spec-driven development framework for AI coding agents, defining requirements and resolving open questions before agent-driven implementation; presenting adoption recommendations to other engineering teams.
+  \item Partnered with internal customers to build and enhance a payroll workflow application for approving off-cycle payouts.
+\end{points}
+\role{Project Engineer - Operations}{Oct 2024 – Dec 2025}
+\begin{points}
+  \item Led migration from GitLab to GitHub and Jenkins to GitHub Actions, resolving integration issues to keep releases stable.
+  \item Led a team of 4 interns in rewriting two high-usage web applications from Apache Wicket to responsive Angular.
+  \item Built 2 web applications using an Oracle database, Java/Spring back-end, and TypeScript/Angular front-end to track crew productivity metrics and improve locomotive utilization, achieving \$4.6 million in savings.
+  \item Shipped customer-requested features and critical fixes for Android and web apps, cutting tickets 63\% year over year.
+  \item Helped roll out AI developer tools later adopted company-wide, providing feedback to optimize integration.
+\end{points}
+\role{Associate Senior Application Developer - Operations}{May 2023 – Oct 2024}
+\begin{points}
+  \item Expanded telemetry data collection from 10,000+ Android devices by developing Java-based microservices and optimizing back-end data processing.
+  \item Represented the Mobile Work Order team in Union Pacific’s historic NetControl modernization, supporting enterprise cutover from legacy mainframes to an API-driven platform.
+  \item Achieved 99.94\% uptime for multiple products by providing on-call support through proactive monitoring and rapid fixes.
+  \item Increased web application usage by 15\% by spearheading a UX improvement initiative and mentoring a UX intern through research, prototyping, and user testing.
+\end{points}
+\role{Technology Year-Round Intern - Operations}{Oct 2021 – May 2023}
+\begin{points}
+  \item Upgraded a JMS-based Enterprise Event Bus to a leaner architecture using fewer queues for low-volume events.
+  \item Developed and maintained a mobile work order application using Java/Spring and TypeScript/Angular, maintaining 80\% test coverage with JUnit, Mockito, and Jasmine.
+\end{points}
+
+\heading{Education}
+\entry{Artificial Intelligence Certificate}{December 2026}
+\school{University of Nebraska at Omaha}{Omaha, NE}
+\entry{Bachelor of Science - Computer Engineering}{May 2023}
+\school{University of Nebraska - Lincoln {\upshape (Minors: Mathematics, Computer Science)}}{Lincoln, NE}
+
+\heading{Notable Projects}
+\entry{That looks tasty (Personal Project)}{2026 – Present}
+\begin{points}
+  \item Built a calorie tracker with a FastAPI server and React phone app, self-hosted in Docker on a Raspberry Pi, that uses Claude to identify food from photos and descriptions; building a companion ESP32 kitchen scale.
+\end{points}
+\vspace{2bp}
+\entry{Thermal Water Storage System}{Oct 2022 – May 2023}
+\begin{points}
+  \item Built an IoT thermal water storage system with STM32/ESP8266 firmware, MQTT messaging, and Node-RED/MySQL analytics.
+\end{points}
+\end{document}

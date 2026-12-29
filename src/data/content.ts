@@ -16,12 +16,12 @@ export const profile = {
   github: "https://github.com/osama-atta",
   linkedin: "https://www.linkedin.com/in/osama-atta3",
   // The résumé: the PDF people download, and a picture of its page for the in-page preview.
-  // When you update the résumé, replace both files in /public (see the README).
+  // When you update the résumé, rebuild both files in /public (see resume/README.md).
   resumeFile: "/resume.pdf",
   resumePreview: "/resume-preview.webp",
   resumePreviewSize: { width: 1700, height: 2200 },
   resumeDownloadName: "Osama-Atta-Resume.pdf",
-  resumeUpdated: "Oct 2026",
+  resumeUpdated: "Dec 2026",
 };
 
 // Messages for the LED display. Each entry is one "frame" of up to two lines.

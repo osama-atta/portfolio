@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { builds, projects, skillGroups, type SkillGroupId, type SkillId, type Work } from "@/data/content";
 import { useWideScreen } from "@/hooks/useWideScreen";
 import { SectionHeading } from "./SectionHeading";
@@ -61,12 +62,12 @@ const afterPaint = (fn: () => void) => requestAnimationFrame(() => requestAnimat
  * Scroll something to just below the pinned header, but never far enough to power on the next
  * section (its branch would reach POWER_LINE down the screen; stay 24px above that).
  */
-function scrollBelowHeader(el: Element) {
+function scrollBelowHeader(el: Element, { instant = false } = {}) {
   let top = window.scrollY + el.getBoundingClientRect().top - HEADER_SPACE;
   const next = document.querySelector(`[data-branch="${POWER_INDEX + 1}"]`);
   if (next) top = Math.min(top, window.scrollY + next.getBoundingClientRect().top - window.innerHeight * POWER_LINE - 24);
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.scrollTo({ top: Math.max(0, top), behavior: reduced ? "instant" : "smooth" });
+  window.scrollTo({ top: Math.max(0, top), behavior: instant || reduced ? "instant" : "smooth" });
 }
 
 /** A copper trace between two columns: across, down (or up) with 45° corners, and across again. */
@@ -128,21 +129,25 @@ function Chevron({ up }: { up?: boolean }) {
   );
 }
 
-/** One project in its own labeled box: name on top, how the skill was used, and the result along the bottom. */
-function ProjectBox({ work, skill, open, onToggle, onPick }: { work: Work; skill: Skill; open: boolean; onToggle: () => void; onPick: (id: SkillId) => void }) {
-  const how = work.how?.[skill.id];
+/**
+ * One project in its own labeled box: name on top, what it is, and the result along the bottom.
+ * Under a `skill` it says how that skill was used. Without one (in "All projects") it stands on its own.
+ */
+function ProjectBox({ work, skill, open, onToggle, onPick }: { work: Work; skill?: Skill; open: boolean; onToggle: () => void; onPick: (id: SkillId) => void }) {
+  const how = skill && work.how?.[skill.id];
+  const Title = skill ? "h5" : "h4";
   const steps = [
     work.story ? { label: "The problem", text: work.story.problem } : { label: "What it is", text: work.summary },
     work.story && { label: "What I did", text: work.story.action },
-    how && { label: `How I used ${skill.label}`, text: how },
+    skill && how && { label: `How I used ${skill.label}`, text: how },
   ].filter((s) => !!s);
-  const others = work.skills.filter((id) => id !== skill.id);
-  const canOpen = Boolean(work.story || how || work.href);
+  const others = work.skills.filter((id) => id !== skill?.id);
+  const canOpen = Boolean(!skill || work.story || how || work.href);
   const bodyId = `story-${work.id}`;
 
   return (
-    <li id={`project-${work.id}`} className="scroll-mt-20 overflow-hidden rounded-[10px] border border-line-strong bg-pad">
-      <h5 className="m-0 bg-line px-4 py-3 font-display text-xl font-bold leading-tight sm:px-[18px] sm:text-[22px]">{work.title}</h5>
+    <li id={skill && `project-${work.id}`} className="scroll-mt-20 overflow-hidden rounded-[10px] border border-line-strong bg-pad">
+      <Title className="m-0 bg-line px-4 py-3 font-display text-xl font-bold leading-tight sm:px-[18px] sm:text-[22px]">{work.title}</Title>
       <div className={`px-4 pt-3.5 sm:px-[18px] ${canOpen ? "pb-2" : "pb-3.5"}`}>
         <div id={bodyId}>
           {open ? (
@@ -162,7 +167,7 @@ function ProjectBox({ work, skill, open, onToggle, onPick }: { work: Work; skill
               </ol>
               {others.length > 0 && (
                 <>
-                  <span className="mb-2 block text-[15px] font-semibold text-copper">Also used</span>
+                  <span className="mb-2 block text-[15px] font-semibold text-copper">{skill ? "Also used" : "Skills used"}</span>
                   <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
                     {others.map((id) => (
                       <li key={id}>
@@ -206,8 +211,36 @@ function ProjectBox({ work, skill, open, onToggle, onPick }: { work: Work; skill
   );
 }
 
+/** Every project, without choosing a skill first. Several can be open at once, so nothing above a box closes and moves it. */
+function AllProjects({ onPick }: { onPick: (id: SkillId) => void }) {
+  const [open, setOpen] = useState<string[]>([]);
+  const list = (title: string, items: Work[]) => (
+    <div>
+      <h3 className="m-0 mb-3.5 text-[17px] font-semibold text-copper">{title}</h3>
+      <ul className="m-0 grid list-none grid-cols-1 items-start gap-3.5 p-0 md:grid-cols-2">
+        {items.map((w) => (
+          <ProjectBox
+            key={w.id}
+            work={w}
+            open={open.includes(w.id)}
+            onToggle={() => setOpen((ids) => (ids.includes(w.id) ? ids.filter((id) => id !== w.id) : [...ids, w.id]))}
+            onPick={onPick}
+          />
+        ))}
+      </ul>
+    </div>
+  );
+  return (
+    <div className="mt-6 flex flex-col gap-7">
+      {list("Main projects", projects)}
+      {list("Smaller projects", builds)}
+    </div>
+  );
+}
+
 /**
- * Skills and Projects, in three steps: choose a topic, choose a skill, see how I used it.
+ * Skills and Projects. A switch at the top chooses between "By skill" and "All 20 projects".
+ * By skill has three steps: choose a topic, choose a skill, see how I used it.
  * - The search box jumps straight to a skill. It also understands everyday words, like "website".
  * - Each project that used the skill is a labeled box. "Read more" opens its story, one at a time.
  * - "All 48 skills" at the bottom shows everything at once. It folds away: it starts open on
@@ -216,6 +249,7 @@ function ProjectBox({ work, skill, open, onToggle, onPick }: { work: Work; skill
  * A link to #project-<id> from anywhere on the page opens that project here.
  */
 export function SkillsAndWork() {
+  const [view, setView] = useState<"skill" | "all">("skill");
   const [skillId, setSkillId] = useState<SkillId>("java");
   const [query, setQuery] = useState("");
   const [openWork, setOpenWork] = useState<string | null>(null);
@@ -255,6 +289,20 @@ export function SkillsAndWork() {
     });
   };
 
+  /**
+   * Pick a skill from "All projects". The page gets much shorter, so move to the answer before the
+   * browser paints. Otherwise the next section would be on screen for a moment and power on.
+   */
+  const pickFromProjects = (id: SkillId) => {
+    flushSync(() => {
+      setView("skill");
+      show(id);
+      setQuery("");
+    });
+    nameRef.current?.focus({ preventScroll: true });
+    if (answerRef.current) scrollBelowHeader(answerRef.current, { instant: true });
+  };
+
   const type = (value: string) => {
     setQuery(value);
     const first = findSkills(value)[0];
@@ -278,6 +326,7 @@ export function SkillsAndWork() {
       const target = allWork.find((w) => hash === `#project-${w.id}`);
       if (!target) return;
       const id = skillFor(target);
+      setView("skill");
       show(id);
       setQuery("");
       setShowAll(workFor(id).indexOf(target) >= FIRST_SHOWN);
@@ -324,188 +373,215 @@ export function SkillsAndWork() {
   return (
     <PoweredSection index={POWER_INDEX} id="work" className="flex flex-col">
       <SectionHeading eyebrow="A3 · Skill matrix" title="Skills and Projects" badgeFor={POWER_INDEX} />
-      <p className="m-0 mt-2 text-[17px] leading-relaxed text-muted">Follow the steps, or type a skill to jump to it.</p>
+      <p className="m-0 mt-2 text-[17px] leading-relaxed text-muted">Look for a skill, or see every project.</p>
 
-      {/* Search */}
-      <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:gap-3">
-        <div className="relative sm:w-[480px]">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-copper)" strokeWidth="2.4" strokeLinecap="round" className="pointer-events-none absolute left-4 top-[18px]">
-            <circle cx="10.5" cy="10.5" r="6.5" />
-            <path d="M15.5 15.5L21 21" />
-          </svg>
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => type(e.target.value)}
-            onKeyDown={(e: KeyboardEvent) => {
-              if (e.key === "Escape") setQuery("");
-            }}
-            aria-label="Find a skill"
-            placeholder={wide ? "Know the skill? Type it here" : "Type a skill"}
-            autoComplete="off"
-            enterKeyHint="search"
-            className="h-[54px] w-full rounded-[10px] border border-copper bg-panel pl-11 pr-12 text-[17px] text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-copper"
-          />
-          {query && (
-            <button type="button" onClick={() => setQuery("")} aria-label="Clear the search" className="absolute right-1 top-1 grid size-[46px] cursor-pointer place-items-center rounded-lg border-0 bg-transparent text-lg text-ink hover:text-copper">
-              ✕
-            </button>
-          )}
-        </div>
-        <button type="button" onClick={seeAll} className={`${OUTLINE_BTN} min-h-[54px] flex-none`}>
-          See all {SKILLS.length} skills <span aria-hidden="true">↓</span>
-        </button>
+      <div role="group" aria-label="Choose what to see" className="mt-6 flex gap-1 rounded-xl border border-copper bg-panel p-1 sm:w-[420px]">
+        {(
+          [
+            ["skill", "By skill"],
+            ["all", `All ${allWork.length} projects`],
+          ] as const
+        ).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={view === id}
+            onClick={() => setView(id)}
+            className={`min-h-[52px] flex-1 cursor-pointer whitespace-nowrap rounded-lg border-0 px-2 text-base font-semibold sm:text-[17px] ${
+              view === id ? "bg-copper text-board" : "bg-transparent text-ink hover:text-copper"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
       </div>
-      {searching && !found && (
-        <p className="m-0 mt-3.5 text-[15.5px] leading-normal text-soft">That one isn’t on my list. Try another word, like “website” or “database”.</p>
-      )}
-      {otherHits.length > 0 && (
-        <div className="mt-3 flex flex-wrap items-center gap-2 max-lg:hidden">
-          <span className="text-[15.5px] text-soft">Also matches:</span>
-          {hitChips(otherHits)}
-        </div>
-      )}
-      <p role="status" className="sr-only">
-        {searching && !found ? "No matching skills" : `${skill.label}: ${work.length} ${work.length === 1 ? "project" : "projects"}`}
-      </p>
 
-      {/* The three steps */}
-      <div className="mt-6 lg:grid lg:grid-cols-[200px_28px_240px_28px_minmax(0,1fr)] lg:items-start xl:grid-cols-[214px_36px_264px_36px_minmax(0,1fr)]">
-        {found && (
-          <Step n={1} title="Matching skills" className="lg:hidden">
-            {hitChips(hits)}
-          </Step>
-        )}
-        <Step n={1} title="Choose a topic" pinned className={found ? "max-lg:hidden" : ""}>
-          {/* On the narrowest phones it stretches over the copper line, so the longer topic names fit. */}
-          <div className="relative max-[380px]:-ml-[38px] lg:hidden">
-            <select
-              aria-label="Topic"
-              value={group.id}
-              onChange={(e) => pick(skillGroups.find((g) => g.id === e.target.value)!.skills[0].id)}
-              className="h-[54px] w-full cursor-pointer appearance-none rounded-[10px] border border-copper bg-panel pl-3.5 pr-11 text-lg font-semibold text-ink max-[380px]:pr-9 max-[380px]:text-base focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-copper"
-            >
-              {skillGroups.map((g) => (
-                <option key={g.id} value={g.id}>
-                  {g.label}
-                </option>
-              ))}
-            </select>
-            <span className="pointer-events-none absolute right-3.5 top-[17px]">
-              <Chevron />
-            </span>
-          </div>
-          <ul className="m-0 hidden list-none flex-col gap-1.5 p-0 lg:flex">
-            {skillGroups.map((g) => (
-              <li key={g.id}>
-                <button
-                  type="button"
-                  aria-pressed={g.id === group.id}
-                  onClick={() => pick(g.skills[0].id)}
-                  className={`block h-[46px] w-full cursor-pointer rounded-lg border px-3.5 text-left text-base font-semibold ${padLook(g.id === group.id)}`}
-                >
-                  {g.label}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </Step>
-        <Trace from={topicY} to={skillY} height={traceH} />
-        <Step n={2} title="Choose a skill" pinned className={found ? "max-lg:hidden" : ""}>
-          <ul className="m-0 flex list-none flex-wrap gap-2 p-0 lg:flex-col lg:gap-1.5">
-            {group.skills.map((s) => (
-              <li key={s.id}>
-                <button
-                  type="button"
-                  aria-pressed={s.id === skillId}
-                  onClick={() => pick(s.id)}
-                  className={`${CHIP} lg:block lg:h-[46px] lg:w-full lg:whitespace-nowrap lg:px-3.5 lg:text-left ${padLook(s.id === skillId)}`}
-                >
-                  {s.label}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </Step>
-        <Trace from={skillY} to={rowY(0)} height={traceH} />
-        <div ref={answerRef} className="min-w-0">
-          <Step n={found ? 2 : 3} title="See how I used it" last>
-            <div className="rounded-[10px] border border-copper bg-panel px-3 pb-3 pt-3.5 sm:px-6 sm:pb-5 sm:pt-[22px] lg:min-h-[398px]">
-              <h4 ref={nameRef} tabIndex={-1} className="m-0 font-display text-[25px] font-bold leading-tight sm:text-[32px]">
-                {skill.label}
-              </h4>
-              <p className="m-0 mb-4 mt-1 text-[16.5px] leading-normal text-soft">{skill.about}</p>
-              {work.length === 0 && <p className="m-0 text-base leading-relaxed text-soft">It isn’t part of a project on this page yet.</p>}
-              <ul className="m-0 flex list-none flex-col gap-3.5 p-0">
-                {shown.map((w) => (
-                  <ProjectBox
-                    key={w.id}
-                    work={w}
-                    skill={skill}
-                    open={openWork === w.id}
-                    onToggle={() => setOpenWork(openWork === w.id ? null : w.id)}
-                    onPick={(id) => pick(id, { focus: true })}
-                  />
-                ))}
-              </ul>
-              {hidden > 0 && (
-                <button type="button" aria-expanded={showAll} onClick={() => setShowAll(!showAll)} className={`${OUTLINE_BTN} mt-3.5`}>
-                  {showAll ? "Show fewer projects" : `Show ${hidden} more ${hidden === 1 ? "project" : "projects"}`}
+      {view === "all" ? (
+        <AllProjects onPick={pickFromProjects} />
+      ) : (
+        <>
+          {/* Search */}
+          <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:gap-3">
+            <div className="relative sm:w-[480px]">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-copper)" strokeWidth="2.4" strokeLinecap="round" className="pointer-events-none absolute left-4 top-[18px]">
+                <circle cx="10.5" cy="10.5" r="6.5" />
+                <path d="M15.5 15.5L21 21" />
+              </svg>
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => type(e.target.value)}
+                onKeyDown={(e: KeyboardEvent) => {
+                  if (e.key === "Escape") setQuery("");
+                }}
+                aria-label="Find a skill"
+                placeholder={wide ? "Know the skill? Type it here" : "Type a skill"}
+                autoComplete="off"
+                enterKeyHint="search"
+                className="h-[54px] w-full rounded-[10px] border border-copper bg-panel pl-11 pr-12 text-[17px] text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-copper"
+              />
+              {query && (
+                <button type="button" onClick={() => setQuery("")} aria-label="Clear the search" className="absolute right-1 top-1 grid size-[46px] cursor-pointer place-items-center rounded-lg border-0 bg-transparent text-lg text-ink hover:text-copper">
+                  ✕
                 </button>
               )}
             </div>
-          </Step>
-        </div>
-      </div>
-
-      {/* Every skill at once. Until the visitor opens or closes it, CSS decides (open from 1024px up), so nothing jumps on load. */}
-      <div ref={listRef} className="mt-8 lg:mt-10">
-        <h3 className="m-0">
-          <button
-            type="button"
-            aria-expanded={allOpen}
-            aria-controls="all-skills"
-            onClick={() => setListOpen(!allOpen)}
-            className="flex min-h-[60px] w-full cursor-pointer items-center justify-between gap-4 rounded-[10px] border border-line-strong bg-panel px-3.5 py-2.5 text-left text-ink hover:border-copper sm:px-[18px]"
-          >
-            <span className="font-display text-[21px] font-bold leading-tight sm:text-[25px]">All {SKILLS.length} skills</span>
-            <span aria-hidden="true" className="flex items-center gap-2.5 text-base font-semibold text-copper">
-              {allOpen ? "Hide" : "Show"}
-              <Chevron up={allOpen} />
-            </span>
-          </button>
-        </h3>
-        <div id="all-skills" className={listOpen === null ? "hidden lg:block" : listOpen ? "" : "hidden"}>
-          <p className="m-0 my-3.5 text-[15.5px] leading-normal text-muted">Pick any skill to see how I used it.</p>
-          <div className="grid gap-x-4 lg:grid-cols-4 lg:gap-y-6 xl:grid-cols-7">
-            {skillGroups.map((g) => (
-              <div key={g.id} className="min-w-0 border-t border-line-strong pb-4 pt-3 lg:pb-0">
-                <h4 className="m-0 mb-2 text-base font-semibold leading-snug lg:mb-1.5 lg:text-[15px]">{g.label}</h4>
-                <ul className="m-0 flex list-none flex-wrap gap-2 p-0 lg:flex-col lg:gap-0">
-                  {g.skills.map((s) => {
-                    const on = s.id === skillId;
-                    return (
-                      <li key={s.id}>
-                        <button
-                          type="button"
-                          aria-pressed={on}
-                          onClick={() => pick(s.id, { focus: true })}
-                          className={`${CHIP} flex items-center gap-2 lg:-ml-2 lg:min-h-8 lg:w-[calc(100%+8px)] lg:items-baseline lg:rounded-md lg:border-0 lg:px-2 lg:py-1 lg:text-left lg:leading-snug ${padLook(on)} ${
-                            on ? "" : "lg:bg-transparent lg:font-normal lg:text-soft lg:hover:text-copper"
-                          }`}
-                        >
-                          <span aria-hidden="true" className={`size-2 flex-none rounded-full lg:-translate-y-px ${on ? "bg-led" : "bg-line-strong"}`} />
-                          <span className="min-w-0">{s.label}</span>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ))}
+            <button type="button" onClick={seeAll} className={`${OUTLINE_BTN} min-h-[54px] flex-none`}>
+              See all {SKILLS.length} skills <span aria-hidden="true">↓</span>
+            </button>
           </div>
-        </div>
-      </div>
+          {searching && !found && (
+            <p className="m-0 mt-3.5 text-[15.5px] leading-normal text-soft">That one isn’t on my list. Try another word, like “website” or “database”.</p>
+          )}
+          {otherHits.length > 0 && (
+            <div className="mt-3 flex flex-wrap items-center gap-2 max-lg:hidden">
+              <span className="text-[15.5px] text-soft">Also matches:</span>
+              {hitChips(otherHits)}
+            </div>
+          )}
+          <p role="status" className="sr-only">
+            {searching && !found ? "No matching skills" : `${skill.label}: ${work.length} ${work.length === 1 ? "project" : "projects"}`}
+          </p>
+
+          {/* The three steps */}
+          <div className="mt-6 lg:grid lg:grid-cols-[200px_28px_240px_28px_minmax(0,1fr)] lg:items-start xl:grid-cols-[214px_36px_264px_36px_minmax(0,1fr)]">
+            {found && (
+              <Step n={1} title="Matching skills" className="lg:hidden">
+                {hitChips(hits)}
+              </Step>
+            )}
+            <Step n={1} title="Choose a topic" pinned className={found ? "max-lg:hidden" : ""}>
+              {/* On the narrowest phones it stretches over the copper line, so the longer topic names fit. */}
+              <div className="relative max-[380px]:-ml-[38px] lg:hidden">
+                <select
+                  aria-label="Topic"
+                  value={group.id}
+                  onChange={(e) => pick(skillGroups.find((g) => g.id === e.target.value)!.skills[0].id)}
+                  className="h-[54px] w-full cursor-pointer appearance-none rounded-[10px] border border-copper bg-panel pl-3.5 pr-11 text-lg font-semibold text-ink max-[380px]:pr-9 max-[380px]:text-base focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-copper"
+                >
+                  {skillGroups.map((g) => (
+                    <option key={g.id} value={g.id}>
+                      {g.label}
+                    </option>
+                  ))}
+                </select>
+                <span className="pointer-events-none absolute right-3.5 top-[17px]">
+                  <Chevron />
+                </span>
+              </div>
+              <ul className="m-0 hidden list-none flex-col gap-1.5 p-0 lg:flex">
+                {skillGroups.map((g) => (
+                  <li key={g.id}>
+                    <button
+                      type="button"
+                      aria-pressed={g.id === group.id}
+                      onClick={() => pick(g.skills[0].id)}
+                      className={`block h-[46px] w-full cursor-pointer rounded-lg border px-3.5 text-left text-base font-semibold ${padLook(g.id === group.id)}`}
+                    >
+                      {g.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </Step>
+            <Trace from={topicY} to={skillY} height={traceH} />
+            <Step n={2} title="Choose a skill" pinned className={found ? "max-lg:hidden" : ""}>
+              <ul className="m-0 flex list-none flex-wrap gap-2 p-0 lg:flex-col lg:gap-1.5">
+                {group.skills.map((s) => (
+                  <li key={s.id}>
+                    <button
+                      type="button"
+                      aria-pressed={s.id === skillId}
+                      onClick={() => pick(s.id)}
+                      className={`${CHIP} lg:block lg:h-[46px] lg:w-full lg:whitespace-nowrap lg:px-3.5 lg:text-left ${padLook(s.id === skillId)}`}
+                    >
+                      {s.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </Step>
+            <Trace from={skillY} to={rowY(0)} height={traceH} />
+            <div ref={answerRef} className="min-w-0">
+              <Step n={found ? 2 : 3} title="See how I used it" last>
+                <div className="rounded-[10px] border border-copper bg-panel px-3 pb-3 pt-3.5 sm:px-6 sm:pb-5 sm:pt-[22px] lg:min-h-[398px]">
+                  <h4 ref={nameRef} tabIndex={-1} className="m-0 font-display text-[25px] font-bold leading-tight sm:text-[32px]">
+                    {skill.label}
+                  </h4>
+                  <p className="m-0 mb-4 mt-1 text-[16.5px] leading-normal text-soft">{skill.about}</p>
+                  {work.length === 0 && <p className="m-0 text-base leading-relaxed text-soft">It isn’t part of a project on this page yet.</p>}
+                  <ul className="m-0 flex list-none flex-col gap-3.5 p-0">
+                    {shown.map((w) => (
+                      <ProjectBox
+                        key={w.id}
+                        work={w}
+                        skill={skill}
+                        open={openWork === w.id}
+                        onToggle={() => setOpenWork(openWork === w.id ? null : w.id)}
+                        onPick={(id) => pick(id, { focus: true })}
+                      />
+                    ))}
+                  </ul>
+                  {hidden > 0 && (
+                    <button type="button" aria-expanded={showAll} onClick={() => setShowAll(!showAll)} className={`${OUTLINE_BTN} mt-3.5`}>
+                      {showAll ? "Show fewer projects" : `Show ${hidden} more ${hidden === 1 ? "project" : "projects"}`}
+                    </button>
+                  )}
+                </div>
+              </Step>
+            </div>
+          </div>
+
+          {/* Every skill at once. Until the visitor opens or closes it, CSS decides (open from 1024px up), so nothing jumps on load. */}
+          <div ref={listRef} className="mt-8 lg:mt-10">
+            <h3 className="m-0">
+              <button
+                type="button"
+                aria-expanded={allOpen}
+                aria-controls="all-skills"
+                onClick={() => setListOpen(!allOpen)}
+                className="flex min-h-[60px] w-full cursor-pointer items-center justify-between gap-4 rounded-[10px] border border-line-strong bg-panel px-3.5 py-2.5 text-left text-ink hover:border-copper sm:px-[18px]"
+              >
+                <span className="font-display text-[21px] font-bold leading-tight sm:text-[25px]">All {SKILLS.length} skills</span>
+                <span aria-hidden="true" className="flex items-center gap-2.5 text-base font-semibold text-copper">
+                  {allOpen ? "Hide" : "Show"}
+                  <Chevron up={allOpen} />
+                </span>
+              </button>
+            </h3>
+            <div id="all-skills" className={listOpen === null ? "hidden lg:block" : listOpen ? "" : "hidden"}>
+              <p className="m-0 my-3.5 text-[15.5px] leading-normal text-muted">Pick any skill to see how I used it.</p>
+              <div className="grid gap-x-4 lg:grid-cols-4 lg:gap-y-6 xl:grid-cols-7">
+                {skillGroups.map((g) => (
+                  <div key={g.id} className="min-w-0 border-t border-line-strong pb-4 pt-3 lg:pb-0">
+                    <h4 className="m-0 mb-2 text-base font-semibold leading-snug lg:mb-1.5 lg:text-[15px]">{g.label}</h4>
+                    <ul className="m-0 flex list-none flex-wrap gap-2 p-0 lg:flex-col lg:gap-0">
+                      {g.skills.map((s) => {
+                        const on = s.id === skillId;
+                        return (
+                          <li key={s.id}>
+                            <button
+                              type="button"
+                              aria-pressed={on}
+                              onClick={() => pick(s.id, { focus: true })}
+                              className={`${CHIP} flex items-center gap-2 lg:-ml-2 lg:min-h-8 lg:w-[calc(100%+8px)] lg:items-baseline lg:rounded-md lg:border-0 lg:px-2 lg:py-1 lg:text-left lg:leading-snug ${padLook(on)} ${
+                                on ? "" : "lg:bg-transparent lg:font-normal lg:text-soft lg:hover:text-copper"
+                              }`}
+                            >
+                              <span aria-hidden="true" className={`size-2 flex-none rounded-full lg:-translate-y-px ${on ? "bg-led" : "bg-line-strong"}`} />
+                              <span className="min-w-0">{s.label}</span>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </>
+      )}
     </PoweredSection>
   );
 }

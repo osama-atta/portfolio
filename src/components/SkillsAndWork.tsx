@@ -17,12 +17,11 @@ const POWER_INDEX = 3;
 const HEADER_SPACE = 80; // room for the pinned header, plus a little air
 const FIRST_SHOWN = 3; // projects shown before "Show more projects"
 
-// Button heights and gaps on desktop. The copper traces are drawn from these, so change them together with the classes below.
-const TOPIC_H = 50; // h-[50px]
-const SKILL_H = 46; // lg:h-[46px]
-const TOPIC_GAP = 8; // gap-2
-const SKILL_GAP = 6; // lg:gap-1.5
-const PANEL_Y = 38; // where the trace meets the answer panel, from its top
+// On desktop both lists use the same row size, so the copper trace between two buttons in the same row is
+// straight. The traces are drawn from these, so change them together with the button classes below.
+const ROW_H = 46; // lg:h-[46px]
+const ROW_GAP = 6; // gap-1.5
+const rowY = (row: number) => row * (ROW_H + ROW_GAP) + ROW_H / 2; // the middle of a row
 
 const OUTLINE_BTN =
   "min-h-[46px] cursor-pointer rounded-lg border border-copper bg-transparent px-[18px] text-[15.5px] font-semibold text-copper hover:bg-copper/10";
@@ -303,9 +302,9 @@ export function SkillsAndWork() {
     };
   }, [show]);
 
-  const topicY = skillGroups.findIndex((g) => g.id === group.id) * (TOPIC_H + TOPIC_GAP) + TOPIC_H / 2;
-  const skillY = group.skills.findIndex((s) => s.id === skillId) * (SKILL_H + SKILL_GAP) + SKILL_H / 2;
-  const traceH = Math.max(skillGroups.length * (TOPIC_H + TOPIC_GAP), group.skills.length * (SKILL_H + SKILL_GAP));
+  const topicY = rowY(skillGroups.findIndex((g) => g.id === group.id));
+  const skillY = rowY(group.skills.findIndex((s) => s.id === skillId));
+  const traceH = Math.max(skillGroups.length, group.skills.length) * (ROW_H + ROW_GAP);
 
   // The matching skills: under the search box on desktop, in place of steps 1 and 2 on phones.
   const hitChips = (list: Skill[]) => (
@@ -396,14 +395,14 @@ export function SkillsAndWork() {
               <Chevron />
             </span>
           </div>
-          <ul className="m-0 hidden list-none flex-col gap-2 p-0 lg:flex">
+          <ul className="m-0 hidden list-none flex-col gap-1.5 p-0 lg:flex">
             {skillGroups.map((g) => (
               <li key={g.id}>
                 <button
                   type="button"
                   aria-pressed={g.id === group.id}
                   onClick={() => pick(g.skills[0].id)}
-                  className={`block h-[50px] w-full cursor-pointer rounded-lg border px-3.5 text-left text-base font-semibold ${padLook(g.id === group.id)}`}
+                  className={`block h-[46px] w-full cursor-pointer rounded-lg border px-3.5 text-left text-base font-semibold ${padLook(g.id === group.id)}`}
                 >
                   {g.label}
                 </button>
@@ -428,7 +427,7 @@ export function SkillsAndWork() {
             ))}
           </ul>
         </Step>
-        <Trace from={skillY} to={PANEL_Y} height={traceH} />
+        <Trace from={skillY} to={rowY(0)} height={traceH} />
         <div ref={answerRef} className="min-w-0">
           <Step n={found ? 2 : 3} title="See how I used it" last>
             <div className="rounded-[10px] border border-copper bg-panel px-3 pb-3 pt-3.5 sm:px-6 sm:pb-5 sm:pt-[22px] lg:min-h-[398px]">

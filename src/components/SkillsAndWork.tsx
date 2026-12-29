@@ -7,9 +7,9 @@ import { SectionHeading } from "./SectionHeading";
 import { PoweredSection } from "./circuit/PoweredSection";
 import { POWER_LINE } from "./circuit/SpineProvider";
 
-type Skill = { id: SkillId; label: string; about: string; group: SkillGroupId; groupLabel: string };
+type Skill = { id: SkillId; label: string; about: string; group: SkillGroupId; topic: string };
 
-const SKILLS: Skill[] = skillGroups.flatMap((g) => g.skills.map((s) => ({ ...s, group: g.id, groupLabel: g.label })));
+const SKILLS: Skill[] = skillGroups.flatMap((g) => g.skills.map((s) => ({ ...s, group: g.id, topic: `${g.label} ${g.plain}` })));
 const skillById = new Map(SKILLS.map((s) => [s.id, s]));
 const allWork: Work[] = [...projects, ...builds];
 
@@ -42,7 +42,7 @@ function findSkills(query: string): Skill[] {
     const at = s.label.toLowerCase().indexOf(q);
     return at < 0 ? Infinity : at;
   };
-  return SKILLS.filter((s) => `${s.label} ${s.about} ${s.groupLabel}`.toLowerCase().includes(q)).sort((a, b) => {
+  return SKILLS.filter((s) => `${s.label} ${s.about} ${s.topic}`.toLowerCase().includes(q)).sort((a, b) => {
     const [x, y] = [rank(a), rank(b)];
     return x === y ? 0 : x - y;
   });
@@ -207,7 +207,7 @@ function ProjectBox({ work, skill, open, onToggle, onPick }: { work: Work; skill
 }
 
 /**
- * Skills & work, in three steps: choose a topic, choose a skill, see how I used it.
+ * Skills and Projects, in three steps: choose a topic, choose a skill, see how I used it.
  * - The search box jumps straight to a skill. It also understands everyday words, like "website".
  * - Each project that used the skill is a labeled box. "Read more" opens its story, one at a time.
  * - "All 48 skills" at the bottom shows everything at once. It folds away: it starts open on
@@ -323,7 +323,7 @@ export function SkillsAndWork() {
 
   return (
     <PoweredSection index={POWER_INDEX} id="work" className="flex flex-col">
-      <SectionHeading eyebrow="A3 · Skills & work" title="What I do" badgeFor={POWER_INDEX} />
+      <SectionHeading eyebrow="A3 · Skill matrix" title="Skills and Projects" badgeFor={POWER_INDEX} />
       <p className="m-0 mt-2 text-[17px] leading-relaxed text-muted">Follow the steps, or type a skill to jump to it.</p>
 
       {/* Search */}
@@ -377,7 +377,7 @@ export function SkillsAndWork() {
           </Step>
         )}
         <Step n={1} title="Choose a topic" pinned className={found ? "max-lg:hidden" : ""}>
-          {/* On the narrowest phones it stretches over the copper line, so "Working with people" fits. */}
+          {/* On the narrowest phones it stretches over the copper line, so the longer topic names fit. */}
           <div className="relative max-[380px]:-ml-[38px] lg:hidden">
             <select
               aria-label="Topic"

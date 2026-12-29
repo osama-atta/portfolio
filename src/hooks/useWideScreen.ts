@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
-// Matches Tailwind's `lg` breakpoint, where Skills & work shows its three steps side by side.
+// Matches Tailwind's `lg` breakpoint, where Skills and Projects shows its three steps side by side.
 const QUERY = "(min-width: 1024px)";
 
 function subscribe(callback: () => void) {

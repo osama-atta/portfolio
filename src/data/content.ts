@@ -145,18 +145,19 @@ export const nowItems: NowItem[] = [
     status: "BUILDING",
     title: "That looks tasty",
     detail:
-      "A calorie tracker I built and use every day. Right now I'm working on its kitchen scale, an ESP32 build that already weighs, tares and calibrates on its own. Next is Wi-Fi, so a weight goes straight from the scale to the app.",
-    tags: ["ESP32", "FastAPI", "React", "Raspberry Pi"],
+      "A calorie tracker built around AI. Snap a photo or describe a meal, and AI works out what's on the plate, then asks about what it can't see, like cooking oil. Two embedded devices will work alongside it: a kitchen scale that gives it real weights instead of guesses, and an e-ink fridge display that shows what's left of the day's budget. The scale already weighs on its own. Next is Wi-Fi, so it can talk to the app.",
+    tags: ["Claude AI", "ESP32", "E-ink display", "FastAPI", "React"],
     link: { href: "#project-that-looks-tasty", label: "See the project →" },
   },
 ];
 
-// Skills, grouped by topic, in everyday words so anyone can follow them.
-// `about` says what each skill is. How a skill was used is on the work itself (see `how` below).
+// Skills, grouped by topic. `plain` holds everyday words for a topic: they aren't shown, but the search finds them.
+// `about` says what each skill is, in words anyone can follow. How a skill was used is on the work itself (see `how` below).
 export const skillGroups = [
   {
     id: "back",
-    label: "Business systems",
+    label: "Back end",
+    plain: "backend, business systems",
     skills: [
       { id: "java", label: "Java", about: "A programming language for large business systems." },
       { id: "spring", label: "Spring / Spring Boot", about: "Ready-made building blocks for Java systems." },
@@ -170,7 +171,8 @@ export const skillGroups = [
   },
   {
     id: "front",
-    label: "Websites & apps",
+    label: "Front end & mobile",
+    plain: "frontend, websites & apps",
     skills: [
       { id: "ts", label: "TypeScript", about: "JavaScript with extra checks that catch mistakes early." },
       { id: "js", label: "JavaScript", about: "The language that makes web pages interactive." },
@@ -184,6 +186,7 @@ export const skillGroups = [
   {
     id: "data",
     label: "Data",
+    plain: "",
     skills: [
       { id: "oracle", label: "Oracle / SQL", about: "A large business database, and the language for asking it questions." },
       { id: "jdbc", label: "JDBC", about: "Connects Java programs to a database." },
@@ -193,7 +196,8 @@ export const skillGroups = [
   },
   {
     id: "ops",
-    label: "Testing & releases",
+    label: "Testing & DevOps",
+    plain: "testing & releases",
     skills: [
       { id: "junit", label: "JUnit / Mockito", about: "Automatic checks for Java code." },
       { id: "testng", label: "TestNG", about: "Another tool for checking Java code." },
@@ -212,6 +216,7 @@ export const skillGroups = [
   {
     id: "ai",
     label: "AI",
+    plain: "",
     skills: [
       { id: "aiapps", label: "AI integration", about: "Adding AI features to a product." },
       { id: "openspec", label: "Spec-driven dev (OpenSpec)", about: "Writing down exactly what to build before AI helps build it." },
@@ -221,7 +226,8 @@ export const skillGroups = [
   },
   {
     id: "hw",
-    label: "Electronics",
+    label: "Hardware",
+    plain: "electronics",
     skills: [
       { id: "c", label: "Embedded C", about: "The language that runs inside small devices." },
       { id: "mcu", label: "STM32 / ESP32 / ESP8266", about: "Tiny computers used inside devices." },
@@ -233,7 +239,8 @@ export const skillGroups = [
   },
   {
     id: "lead",
-    label: "Working with people",
+    label: "Leadership",
+    plain: "working with people",
     skills: [
       { id: "lead", label: "Team leadership", about: "Guiding a team to finish a project." },
       { id: "mentor", label: "Mentoring", about: "Helping newer teammates grow." },

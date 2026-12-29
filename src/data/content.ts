@@ -151,99 +151,97 @@ export const nowItems: NowItem[] = [
   },
 ];
 
-// Skills, grouped by area. Clicking a skill lights up the work that uses it;
-// clicking a group's name lights up everything in that group.
-// `wide` groups span the full width of the skill board.
+// Skills, grouped by topic, in everyday words so anyone can follow them.
+// `about` says what each skill is. How a skill was used is on the work itself (see `how` below).
 export const skillGroups = [
   {
     id: "back",
-    label: "Back end",
+    label: "Business systems",
     skills: [
-      { id: "java", label: "Java" },
-      { id: "spring", label: "Spring / Spring Boot" },
-      { id: "jakarta", label: "Jakarta EE" },
-      { id: "maven", label: "Maven" },
-      { id: "jms", label: "JMS" },
-      { id: "rest", label: "REST APIs" },
-      { id: "micro", label: "Microservices" },
-      { id: "python", label: "Python / FastAPI" },
+      { id: "java", label: "Java", about: "A programming language for large business systems." },
+      { id: "spring", label: "Spring / Spring Boot", about: "Ready-made building blocks for Java systems." },
+      { id: "jakarta", label: "Jakarta EE", about: "A set of standards for business software in Java." },
+      { id: "maven", label: "Maven", about: "Puts Java projects together from their parts." },
+      { id: "jms", label: "JMS", about: "Passes messages between systems." },
+      { id: "rest", label: "REST APIs", about: "The common way for systems to talk to each other." },
+      { id: "micro", label: "Microservices", about: "One big system split into small, separate services." },
+      { id: "python", label: "Python / FastAPI", about: "A programming language and a toolkit for building services with it." },
     ],
   },
   {
     id: "front",
-    label: "Front end & mobile",
+    label: "Websites & apps",
     skills: [
-      { id: "ts", label: "TypeScript" },
-      { id: "js", label: "JavaScript" },
-      { id: "angular", label: "Angular" },
-      { id: "html", label: "HTML/CSS" },
-      { id: "android", label: "Android" },
-      { id: "react", label: "React / Next.js" },
-      { id: "tailwind", label: "Tailwind CSS" },
+      { id: "ts", label: "TypeScript", about: "JavaScript with extra checks that catch mistakes early." },
+      { id: "js", label: "JavaScript", about: "The language that makes web pages interactive." },
+      { id: "angular", label: "Angular", about: "A toolkit for building web apps." },
+      { id: "html", label: "HTML/CSS", about: "The structure and styling of every web page." },
+      { id: "android", label: "Android", about: "Apps for Android phones and devices." },
+      { id: "react", label: "React / Next.js", about: "Toolkits for building websites and web apps." },
+      { id: "tailwind", label: "Tailwind CSS", about: "A faster way to style web pages." },
     ],
   },
   {
     id: "data",
     label: "Data",
     skills: [
-      { id: "oracle", label: "Oracle / SQL" },
-      { id: "jdbc", label: "JDBC" },
-      { id: "liquibase", label: "Liquibase" },
-      { id: "mysql", label: "MySQL" },
+      { id: "oracle", label: "Oracle / SQL", about: "A large business database, and the language for asking it questions." },
+      { id: "jdbc", label: "JDBC", about: "Connects Java programs to a database." },
+      { id: "liquibase", label: "Liquibase", about: "Keeps track of every change to a database." },
+      { id: "mysql", label: "MySQL", about: "A widely used free database." },
     ],
   },
   {
     id: "ops",
-    label: "Testing & DevOps",
+    label: "Testing & releases",
     skills: [
-      { id: "junit", label: "JUnit / Mockito" },
-      { id: "testng", label: "TestNG" },
-      { id: "jasmine", label: "Jasmine" },
-      { id: "git", label: "Git" },
-      { id: "gha", label: "GitHub Actions" },
-      { id: "jenkins", label: "Jenkins" },
-      { id: "cicd", label: "CI/CD" },
-      { id: "k8s", label: "Kubernetes" },
-      { id: "linux", label: "Linux/Unix" },
-      { id: "amplify", label: "AWS Amplify" },
-      { id: "docker", label: "Docker" },
-      { id: "tailscale", label: "Tailscale" },
+      { id: "junit", label: "JUnit / Mockito", about: "Automatic checks for Java code." },
+      { id: "testng", label: "TestNG", about: "Another tool for checking Java code." },
+      { id: "jasmine", label: "Jasmine", about: "Automatic checks for web code." },
+      { id: "git", label: "Git", about: "Keeps the full history of a project's code." },
+      { id: "gha", label: "GitHub Actions", about: "Tests and releases code automatically." },
+      { id: "jenkins", label: "Jenkins", about: "Another tool that tests and releases code." },
+      { id: "cicd", label: "CI/CD", about: "Testing and releasing every change automatically." },
+      { id: "k8s", label: "Kubernetes", about: "Keeps many running services healthy." },
+      { id: "linux", label: "Linux/Unix", about: "The operating system most servers run on." },
+      { id: "amplify", label: "AWS Amplify", about: "Hosts websites on Amazon's cloud." },
+      { id: "docker", label: "Docker", about: "Packs an app so it runs the same anywhere." },
+      { id: "tailscale", label: "Tailscale", about: "A private network between your own devices." },
     ],
   },
   {
     id: "ai",
     label: "AI",
     skills: [
-      { id: "aiapps", label: "AI integration" },
-      { id: "openspec", label: "Spec-driven dev (OpenSpec)" },
-      { id: "aidev", label: "AI-assisted dev" },
-      { id: "pytorch", label: "Python / PyTorch" },
+      { id: "aiapps", label: "AI integration", about: "Adding AI features to a product." },
+      { id: "openspec", label: "Spec-driven dev (OpenSpec)", about: "Writing down exactly what to build before AI helps build it." },
+      { id: "aidev", label: "AI-assisted dev", about: "Using AI tools to write software." },
+      { id: "pytorch", label: "Python / PyTorch", about: "A toolkit for training AI models." },
     ],
   },
   {
     id: "hw",
-    label: "Hardware",
+    label: "Electronics",
     skills: [
-      { id: "c", label: "Embedded C" },
-      { id: "mcu", label: "STM32 / ESP32 / ESP8266" },
-      { id: "pcb", label: "PCB design" },
-      { id: "mqtt", label: "MQTT / IoT" },
-      { id: "nodered", label: "Node-RED" },
-      { id: "pi", label: "Raspberry Pi" },
+      { id: "c", label: "Embedded C", about: "The language that runs inside small devices." },
+      { id: "mcu", label: "STM32 / ESP32 / ESP8266", about: "Tiny computers used inside devices." },
+      { id: "pcb", label: "PCB design", about: "Drawing the circuit boards inside electronics." },
+      { id: "mqtt", label: "MQTT / IoT", about: "How connected devices send messages." },
+      { id: "nodered", label: "Node-RED", about: "A visual tool for linking devices together." },
+      { id: "pi", label: "Raspberry Pi", about: "A small, low-cost computer." },
     ],
   },
   {
     id: "lead",
-    label: "Leadership & collaboration",
-    wide: true,
+    label: "Working with people",
     skills: [
-      { id: "lead", label: "Team leadership" },
-      { id: "mentor", label: "Mentoring" },
-      { id: "stake", label: "Stakeholder partnership" },
-      { id: "adopt", label: "Driving adoption" },
-      { id: "xteam", label: "Cross-team coordination" },
-      { id: "own", label: "Ownership & on-call" },
-      { id: "agile", label: "Agile / Scrum" },
+      { id: "lead", label: "Team leadership", about: "Guiding a team to finish a project." },
+      { id: "mentor", label: "Mentoring", about: "Helping newer teammates grow." },
+      { id: "stake", label: "Stakeholder partnership", about: "Working closely with the people who need the software." },
+      { id: "adopt", label: "Driving adoption", about: "Helping teams start using something new." },
+      { id: "xteam", label: "Cross-team coordination", about: "Keeping several teams in step." },
+      { id: "own", label: "Ownership & on-call", about: "Being responsible when something breaks." },
+      { id: "agile", label: "Agile / Scrum", about: "Working in short steps with regular feedback." },
     ],
   },
 ] as const;
@@ -251,97 +249,277 @@ export const skillGroups = [
 export type SkillGroupId = (typeof skillGroups)[number]["id"];
 export type SkillId = (typeof skillGroups)[number]["skills"][number]["id"];
 
-/** A featured project: gets a full card. */
-export type Project = {
+/** One piece of work. It shows up under every skill it lists. */
+export type Work = {
   id: string;
-  tag: string;
   title: string;
-  description: string;
-  result: string;
+  /** What it is, in a sentence or two of plain words. */
+  summary: string;
+  /** One short line at the bottom of its box. */
+  result?: string;
+  /** Opens with "Read more". Without one, the summary is shown instead. */
+  story?: { problem: string; action: string };
   skills: SkillId[];
+  /** How each skill was used here. Skills without a line show the summary, and work with a line is listed first. */
+  how?: Partial<Record<SkillId, string>>;
   href?: string; // add a link when the case study page exists
 };
 
-/** Smaller work: one line each, in the "more builds" dropdown. */
-export type Build = {
-  id: string;
-  title: string;
-  note: string;
-  years: string;
-  skills: SkillId[];
-};
-
-export const projects: Project[] = [
+// The main projects.
+export const projects: Work[] = [
   {
     id: "ai-payments",
-    tag: "01 · AI · FinTech",
     title: "AI payment extraction",
-    description:
-      "A Java/Spring app that reads check payment details from customer emails, applies them to accounts receivable and flags exceptions for review. Built spec-first with OpenSpec and AI coding agents.",
-    result: "5% more accurate than the legacy system",
+    summary: "Reads payment details out of customers' emails and applies them to what those customers owe. Anything unusual goes to a person to check.",
+    result: "5% more accurate than the old system",
+    story: {
+      problem: "Payment details came in through customers' emails, and the old system got more of them wrong.",
+      action: "Built an app that reads the emails, applies the payments and asks a person to check anything unusual.",
+    },
     skills: ["java", "spring", "rest", "aiapps", "openspec", "aidev", "jdbc", "liquibase"],
+    how: {
+      java: "The app that reads the payment details is written in Java.",
+      spring: "The app that reads the payment details is built on Spring.",
+      aiapps: "Reads the payment details out of customers' emails.",
+      openspec: "Wrote down exactly what to build first, then built it with AI tools.",
+      aidev: "Built the app with the help of AI coding tools.",
+    },
   },
   {
     id: "utilization",
-    tag: "02 · Full stack · Analytics",
     title: "Resource utilization platform",
-    description:
-      "Two web apps on Oracle, Java/Spring and Angular that track crew productivity so expensive equipment is put to the best use.",
-    result: "$4.6M in savings",
+    summary: "Two web apps that track crew productivity, so expensive equipment gets put to its best use.",
+    result: "$4.6M saved",
+    story: {
+      problem: "Expensive equipment wasn't always put to its best use.",
+      action: "Built two web apps that track how productive crews are.",
+    },
     skills: ["java", "spring", "ts", "angular", "oracle", "rest", "agile", "jdbc", "liquibase"],
+    how: {
+      java: "Runs behind the scenes in both web apps.",
+      spring: "Runs behind the scenes in both web apps.",
+      angular: "Used for the screens of both web apps.",
+      oracle: "Stores the data behind both apps.",
+    },
   },
   {
     id: "marketing",
-    tag: "03 · Full stack · AI-built",
     title: "Self-service marketing data",
-    description:
-      "A full-stack app that lets the marketing team maintain its own validated data instead of filing manual requests. Built spec-first with OpenSpec and AI coding agents, an approach I'm now recommending to other teams.",
-    result: "Manual requests replaced by self-service",
+    summary: "Lets the marketing team keep its own data up to date instead of filing requests for every change.",
+    result: "No more manual requests",
+    story: {
+      problem: "The marketing team had to file a request every time their data needed a change.",
+      action: "Built an app that lets them update it themselves and checks what they enter.",
+    },
     skills: ["java", "spring", "ts", "angular", "oracle", "rest", "openspec", "aidev", "stake", "adopt", "jdbc", "liquibase"],
+    how: {
+      openspec: "Wrote down exactly what to build first, then built it with AI tools.",
+      aidev: "Built the app with the help of AI coding tools.",
+      adopt: "I'm now recommending this way of building to other teams.",
+    },
   },
   {
     id: "finance-modernization",
-    tag: "04 · Back end · Modernization",
     title: "Finance platform modernization",
-    description:
-      "Upgraded receivables and payables apps from Java 8 to 17 and Spring Boot, moved javax to Jakarta EE, replaced JMS with HTTP calls and cleaned up Maven parent POMs.",
-    result: "Known security vulnerabilities patched",
+    summary: "Moved the apps that track money coming in and going out onto newer technology.",
+    result: "Known security problems fixed",
+    story: {
+      problem: "The apps that track money coming in and going out ran on older technology.",
+      action: "Moved them onto newer versions and replaced outdated parts.",
+    },
     skills: ["java", "spring", "jakarta", "maven", "jms", "jdbc", "liquibase"],
+    how: {
+      java: "Moved the apps from Java 8 to Java 17.",
+      spring: "Moved the apps onto Spring Boot.",
+      jakarta: "Moved the apps from the older Java standards to this one.",
+      maven: "Cleaned up the setup files that put the apps together.",
+      jms: "Replaced it with direct web calls between systems.",
+    },
   },
   {
     id: "modernization",
-    tag: "05 · Front end · Leadership",
     title: "Legacy apps rebuilt for today",
-    description: "Led four interns rewriting two high-usage Apache Wicket apps as responsive Angular apps that work on phones.",
-    result: "Two high-usage apps, mobile-ready",
+    summary: "Led four interns who rebuilt two heavily used older apps.",
+    result: "Two busy apps now work on phones",
+    story: {
+      problem: "Two heavily used apps were built on older technology.",
+      action: "Led four interns who rebuilt them.",
+    },
     skills: ["ts", "angular", "html", "java", "lead", "mentor", "jdbc", "liquibase"],
+    how: {
+      angular: "Rebuilt two older apps with it, so they work on phones.",
+      lead: "Led four interns who rebuilt two heavily used apps.",
+      mentor: "Guided four interns through rebuilding two apps.",
+    },
   },
   {
     id: "that-looks-tasty",
-    tag: "06 · Personal · App + hardware",
     title: "That looks tasty",
-    description:
-      "A calorie tracker that works like a daily budget. A phone app and a server on my Raspberry Pi log meals from a photo, a description or a barcode: Claude identifies the food, and the server does the math. The kitchen scale that goes with it is in progress.",
-    result: "The tracker I use every day",
+    summary: "A calorie tracker I built for myself. Take a photo of a meal and it works out the calories. A matching kitchen scale is in progress.",
+    result: "I use it every day",
+    story: {
+      problem: "I wanted counting calories to work like a daily budget.",
+      action: "Built a phone app and a server that log a meal from a photo, a description or a barcode.",
+    },
     skills: ["python", "rest", "react", "ts", "tailwind", "aiapps", "docker", "pi", "mcu"],
+    how: {
+      python: "Wrote the app's server, which keeps the food log and does the math.",
+      rest: "Connects the phone app to its server.",
+      react: "Built the screens of the phone app.",
+      ts: "Wrote the code behind the phone app.",
+      tailwind: "Styled the phone app.",
+      aiapps: "Claude works out what the food is from a photo or a description.",
+      docker: "Packs the app and its server together, so they run on my Raspberry Pi.",
+      pi: "The app's server runs on one.",
+      mcu: "An ESP32 chip runs the kitchen scale I'm building.",
+    },
   },
 ];
 
-export const builds: Build[] = [
-  { id: "customer", title: "Customer-driven app improvements", note: "Requested features and critical fixes across Android and web; 63% fewer support tickets year over year", years: "2024–25", skills: ["android", "angular", "ts", "java", "stake", "agile", "jdbc", "liquibase"] },
-  { id: "go-links", title: "Private go links", note: "Self-hosted Tailscale's open-source golink in Docker on a Raspberry Pi, so short names like go/google work on all my devices", years: "2026", skills: ["docker", "tailscale", "pi", "linux"] },
-  { id: "telemetry", title: "Telemetry microservices", note: "Java services collecting data from 10,000+ Android devices", years: "2023–24", skills: ["java", "micro", "android", "jdbc", "liquibase"] },
-  { id: "on-call", title: "On-call reliability", note: "99.94% uptime across multiple products", years: "2023–24", skills: ["k8s", "linux", "own"] },
-  { id: "github", title: "GitHub and GitHub Actions migration", note: "Led the move off GitLab and Jenkins without breaking releases", years: "2024–25", skills: ["git", "gha", "jenkins", "cicd", "lead"] },
-  { id: "boards", title: "Microcontroller boards", note: "Designed AT89LP51 and STM32 boards, from PCB layout to embedded C", years: "2022", skills: ["c", "mcu", "pcb"] },
-  { id: "ux", title: "UX improvement initiative", note: "15% more usage; mentored a UX intern", years: "2023–24", skills: ["angular", "html", "mentor"] },
-  { id: "ai-tools", title: "AI developer tools rollout", note: "Later adopted company-wide", years: "2024–25", skills: ["aidev", "adopt"] },
-  { id: "payroll", title: "Off-cycle payroll workflow", note: "Submit, review and approve payouts outside normal pay cycles", years: "2025–now", skills: ["java", "spring", "angular", "stake", "jdbc", "liquibase"] },
-  { id: "netcontrol", title: "Mainframe-to-API cutover", note: "Represented my team in an enterprise-wide modernization", years: "2023–24", skills: ["rest", "xteam"] },
-  { id: "angular-migration", title: "AngularJS to Angular migration", note: "Moved a legacy AngularJS app to Angular 11 and TypeScript for easier upkeep and better performance", years: "2021–23", skills: ["angular", "ts", "js"] },
-  { id: "work-orders", title: "Mobile work-order app", note: "Java/Spring and Angular with 80% test coverage", years: "2021–23", skills: ["java", "spring", "angular", "junit", "testng", "jasmine", "agile", "jdbc", "liquibase"] },
-  { id: "thermal", title: "Thermal water storage system", note: "IoT firmware, MQTT messaging and live analytics", years: "2022–23", skills: ["c", "mcu", "mqtt", "nodered", "mysql"] },
-  { id: "portfolio", title: "This portfolio", note: "Next.js, React and Tailwind, deployed on AWS Amplify with automatic builds from GitHub", years: "2026", skills: ["react", "ts", "tailwind", "amplify", "cicd"] },
+// Smaller work. Listed after the main projects.
+export const builds: Work[] = [
+  {
+    id: "customer",
+    title: "Customer-driven app improvements",
+    summary: "Added features people asked for and fixed critical problems, on Android and the web.",
+    result: "63% fewer support tickets in a year",
+    skills: ["android", "angular", "ts", "java", "stake", "agile", "jdbc", "liquibase"],
+  },
+  {
+    id: "go-links",
+    title: "Private go links",
+    summary: "Short, easy names for the web pages I use, running on a small computer I manage.",
+    skills: ["docker", "tailscale", "pi", "linux"],
+    how: {
+      docker: "Runs my link service on a Raspberry Pi.",
+      tailscale: "Runs Tailscale's free link tool, so short names work on all my devices.",
+      pi: "The small computer my link service runs on.",
+      linux: "Runs on the small computer that hosts my links.",
+    },
+  },
+  {
+    id: "telemetry",
+    title: "Telemetry microservices",
+    summary: "Collects information from more than 10,000 Android devices.",
+    skills: ["java", "micro", "android", "jdbc", "liquibase"],
+    how: {
+      java: "Services that collect information from more than 10,000 Android devices.",
+      micro: "Small services that collect information from more than 10,000 Android devices.",
+    },
+  },
+  {
+    id: "on-call",
+    title: "On-call reliability",
+    summary: "Helped keep several products running 99.94% of the time.",
+    skills: ["k8s", "linux", "own"],
+    how: {
+      own: "Helped keep several products running 99.94% of the time.",
+    },
+  },
+  {
+    id: "github",
+    title: "GitHub and GitHub Actions migration",
+    summary: "Led a move to new tools for storing and releasing code, without breaking any releases.",
+    skills: ["git", "gha", "jenkins", "cicd", "lead"],
+    how: {
+      git: "Led the move of our code from GitLab to GitHub.",
+      gha: "Led the move to it for testing and releasing code.",
+      jenkins: "Led the move away from it, without breaking any releases.",
+      lead: "Led the move to new tools for storing and releasing code.",
+    },
+  },
+  {
+    id: "boards",
+    title: "Microcontroller boards",
+    summary: "Designed circuit boards and wrote the code that runs on them.",
+    skills: ["c", "mcu", "pcb"],
+    how: {
+      c: "Wrote the code that runs on the boards.",
+      mcu: "Designed two boards, each around a different chip.",
+      pcb: "Designed the layout of the boards.",
+    },
+  },
+  {
+    id: "ux",
+    title: "UX improvement initiative",
+    summary: "Work to make software easier to use. Usage went up 15%, and I mentored an intern.",
+    skills: ["angular", "html", "mentor"],
+    how: {
+      mentor: "Mentored an intern working on making software easier to use.",
+    },
+  },
+  {
+    id: "ai-tools",
+    title: "AI developer tools rollout",
+    summary: "Rolled out AI tools for developers. The whole company adopted them later.",
+    skills: ["aidev", "adopt"],
+    how: {
+      aidev: "Rolled out AI coding tools that the whole company adopted later.",
+      adopt: "Rolled out AI tools that the whole company adopted later.",
+    },
+  },
+  {
+    id: "payroll",
+    title: "Off-cycle payroll workflow",
+    summary: "Lets people submit, review and approve payments outside the normal pay schedule.",
+    skills: ["java", "spring", "angular", "stake", "jdbc", "liquibase"],
+  },
+  {
+    id: "netcontrol",
+    title: "Mainframe-to-API cutover",
+    summary: "Represented my team in a company-wide move off an older central computer system.",
+    skills: ["rest", "xteam"],
+    how: {
+      xteam: "Represented my team in a company-wide move to newer systems.",
+    },
+  },
+  {
+    id: "angular-migration",
+    title: "AngularJS to Angular migration",
+    summary: "Moved an older web app to newer technology, so it's faster and easier to look after.",
+    skills: ["angular", "ts", "js"],
+    how: {
+      angular: "Moved an older app to a newer version of Angular.",
+      ts: "Moved an older app's code over to it.",
+    },
+  },
+  {
+    id: "work-orders",
+    title: "Mobile work-order app",
+    summary: "A work-order app for phones, with automatic checks covering 80% of the code.",
+    skills: ["java", "spring", "angular", "junit", "testng", "jasmine", "agile", "jdbc", "liquibase"],
+    how: {
+      junit: "Part of the automatic checks that cover 80% of the app's code.",
+      testng: "Part of the automatic checks that cover 80% of the app's code.",
+      jasmine: "Part of the automatic checks that cover 80% of the app's code.",
+    },
+  },
+  {
+    id: "thermal",
+    title: "Thermal water storage system",
+    summary: "A connected water storage system that reports live data.",
+    skills: ["c", "mcu", "mqtt", "nodered", "mysql"],
+    how: {
+      c: "Reads 15 temperature sensors and decides how the pumps and valves run.",
+      mcu: "STM32 and ESP8266 chips run the controls and the Wi-Fi.",
+      mqtt: "Sends the sensor readings to the dashboard.",
+      nodered: "Shows live gauges and charts for 15 sensors.",
+      mysql: "Stores the sensor readings over time.",
+    },
+  },
+  {
+    id: "portfolio",
+    title: "This portfolio",
+    summary: "This website. It updates automatically when I change the code.",
+    skills: ["react", "ts", "tailwind", "amplify", "cicd"],
+    how: {
+      react: "Built this website with it.",
+      ts: "Wrote this website's code.",
+      tailwind: "Styled this website with it.",
+      amplify: "Hosts this website.",
+      cicd: "This site updates automatically when I change the code.",
+    },
+  },
 ];
 
 export const experience = [

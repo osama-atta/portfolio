@@ -147,7 +147,7 @@ export function SpineProvider({ children }: { children: ReactNode }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", schedule);
     // Re-measure whenever the page's content changes height without a scroll, e.g. opening or
-    // closing the "more builds" list or a skill group. Otherwise the trace would still end where
+    // closing a project or the skills list. Otherwise the trace would still end where
     // the last section used to be, and sections could stay powered (or not) until the next scroll.
     const content = wrapRef.current;
     const resized = new ResizeObserver(schedule);

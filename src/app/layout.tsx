@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title,
   description,
   // What LinkedIn, messages and other apps show for a shared link. The picture is opengraph-image.png in this folder,
-  // made from the site's intro (1200×630). Next.js adds its tags by itself.
+  // the site's chip logo, name and role (1200×630). Next.js adds its tags by itself.
   openGraph: { type: "website", url: "/", siteName: "Osama Atta", title, description },
   twitter: { card: "summary_large_image", title, description },
 };

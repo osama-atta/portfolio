@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { flushSync } from "react-dom";
-import { builds, projects, skillGroups, type SkillGroupId, type SkillId, type Work } from "@/data/content";
+import { builds, newestFirst, projects, skillGroups, type SkillGroupId, type SkillId, type Work } from "@/data/content";
 import { useWideScreen } from "@/hooks/useWideScreen";
 import { SectionHeading } from "./SectionHeading";
 import { PoweredSection } from "./circuit/PoweredSection";
@@ -12,7 +12,7 @@ type Skill = { id: SkillId; label: string; about: string; group: SkillGroupId; t
 
 const SKILLS: Skill[] = skillGroups.flatMap((g) => g.skills.map((s) => ({ ...s, group: g.id, topic: `${g.label} ${g.plain}` })));
 const skillById = new Map(SKILLS.map((s) => [s.id, s]));
-const allWork: Work[] = [...projects, ...builds];
+const allWork = newestFirst([...projects, ...builds]);
 
 const POWER_INDEX = 3;
 const HEADER_SPACE = 80; // room for the pinned header, plus a little air
@@ -29,11 +29,8 @@ const OUTLINE_BTN =
 const CHIP = "min-h-11 cursor-pointer rounded-lg border px-3 py-1.5 text-left text-[15px] font-semibold";
 const padLook = (on: boolean) => (on ? "border-copper bg-copper text-board" : "border-line-strong bg-pad text-ink hover:border-copper");
 
-/** The work that uses a skill. Work that says how the skill was used comes first. */
-function workFor(id: SkillId): Work[] {
-  const uses = allWork.filter((w) => w.skills.includes(id));
-  return [...uses.filter((w) => w.how?.[id]), ...uses.filter((w) => !w.how?.[id])];
-}
+/** The work that uses a skill, newest first. */
+const workFor = (id: SkillId): Work[] => allWork.filter((w) => w.skills.includes(id));
 
 /** Skills matching what was typed: by name first, then by what they are or their topic ("website" finds Tailwind). */
 function findSkills(query: string): Skill[] {
@@ -148,7 +145,7 @@ function ProjectBox({ work, skill, open, onToggle, onPick }: { work: Work; skill
   return (
     <li id={skill && `project-${work.id}`} className="scroll-mt-20 overflow-hidden rounded-[10px] border border-line-strong bg-pad">
       <Title className="m-0 bg-line px-4 py-3 font-display text-xl font-bold leading-tight sm:px-[18px] sm:text-[22px]">{work.title}</Title>
-      <div className={`px-4 pt-3.5 sm:px-[18px] ${canOpen ? "pb-2" : "pb-3.5"}`}>
+      <div className={`px-4 pt-3.5 sm:px-[18px] ${canOpen || work.github ? "pb-2" : "pb-3.5"}`}>
         <div id={bodyId}>
           {open ? (
             <>
@@ -189,17 +186,26 @@ function ProjectBox({ work, skill, open, onToggle, onPick }: { work: Work; skill
             <p className="m-0 text-[16.5px] leading-normal text-soft">{how ?? work.summary}</p>
           )}
         </div>
-        {canOpen && (
-          <button
-            type="button"
-            onClick={onToggle}
-            aria-expanded={open}
-            aria-controls={bodyId}
-            className="mt-1 min-h-11 cursor-pointer border-0 bg-transparent p-0 text-base font-semibold text-copper underline underline-offset-4 hover:brightness-110"
-          >
-            {open ? "Show less" : "Read more"}
-            <span className="sr-only"> about {work.title}</span>
-          </button>
+        {(canOpen || work.github) && (
+          <div className="mt-1 flex flex-wrap gap-x-6">
+            {canOpen && (
+              <button
+                type="button"
+                onClick={onToggle}
+                aria-expanded={open}
+                aria-controls={bodyId}
+                className="min-h-11 cursor-pointer border-0 bg-transparent p-0 text-base font-semibold text-copper underline underline-offset-4 hover:brightness-110"
+              >
+                {open ? "Show less" : "Read more"}
+                <span className="sr-only"> about {work.title}</span>
+              </button>
+            )}
+            {work.github && (
+              <a href={work.github} className="inline-flex min-h-11 items-center text-base font-semibold text-copper no-underline hover:underline">
+                See it on GitHub<span className="sr-only">: {work.title}</span>&nbsp;<span aria-hidden="true">→</span>
+              </a>
+            )}
+          </div>
         )}
       </div>
       {work.result && (

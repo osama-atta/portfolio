@@ -32,7 +32,7 @@ Almost everything the site says lives in **`src/data/content.ts`**: your intro, 
 - **What I'm working on now:** `nowItems` holds the channels. A `counter` with `kind: "since"` counts months from a date (time in role); `kind: "until"` counts down to one (for something with an end date). They're worked out in the visitor's browser, so they stay current without redeploying.
 - **Probe readouts:** each metric has a `probe` block (what was measured, role, dates, and the `projectId` its "Trace it to the project" link jumps to).
 - **Case studies:** add an `href` to a project and a "Read case study →" link appears on its card.
-- **Résumé:** the Résumé buttons open a preview window (`components/ResumeViewer.tsx`) with "Open in new tab" and "Download PDF". The site's copy has no phone number. When you update your résumé, replace two files in `public/`:
+- **Résumé:** the Résumé buttons open a preview window (`components/ResumeViewer.tsx`) with "Open in new tab" and "Download PDF". The site's copy has no phone number. Its LaTeX source is `resume/resume.tex`; [`resume/README.md`](resume/README.md) has the build steps. When you update it, rebuild two files in `public/`:
   - `resume.pdf`: the PDF people download (downloads as `Osama-Atta-Resume.pdf`).
   - `resume-preview.webp`: a picture of the page for the preview. Render it from the same PDF at about 200 dpi, e.g. `pdftoppm -r 200 -png public/resume.pdf page` and convert to WebP. If the size changes, update `resumePreviewSize` in `src/data/content.ts`, along with `resumeUpdated`.
 

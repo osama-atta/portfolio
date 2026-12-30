@@ -24,6 +24,14 @@ export const profile = {
   resumeUpdated: "Dec 2026",
 };
 
+// My best results, shown under the intro. `project` is the id of the project below that each one opens.
+export const keyNumbers = [
+  { value: "$4.6M", label: "saved in one quarter", detail: "with an app that tracks locomotives", project: "utilization" },
+  { value: "63%", label: "fewer support tickets", detail: "in a year, after app fixes and new features", project: "customer" },
+  { value: "99.94%", label: "uptime", detail: "on the products I supported on call", project: "on-call" },
+  { value: "1,000s", label: "of code repositories", detail: "covered by QA automation I built alone", project: "qa-automation" },
+];
+
 // Messages for the LED display. Each entry is one "frame" of up to two lines.
 // Supported characters: A–Z, 0–9, space and . , ! ? ' / - $ % + : & ·
 export const ledFrames: string[][] = [

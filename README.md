@@ -1,6 +1,6 @@
 # Osama Atta · Portfolio
 
-A circuit board you can scroll. The OA-2026 chip in the logo feeds one copper "spine" that runs down the page. As you scroll, current flows along it and each section powers on when the current reaches its branch: the LED display starts flashing messages, the test points measure your impact numbers one by one on seven-segment displays, and the experience LEDs light in sequence. Clicking a skill lights up the work that used it, and clicking a project lights up its skills.
+A circuit board you can scroll. The OA-2026 chip in the logo feeds one copper "spine" that runs down the page. As you scroll, current flows along it and each section powers on when the current reaches its branch: the LED display starts flashing messages, the test points measure your impact numbers one by one on seven-segment displays, and the experience LEDs light in sequence. In Skills and Projects, visitors choose a topic, then a skill, and see how it was used in each project.
 
 Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript** and **Tailwind CSS v4**, exported as a static site and hosted on **AWS Amplify**.
 
@@ -28,7 +28,7 @@ Other scripts:
 Almost everything the site says lives in **`src/data/content.ts`**: your intro, the LED messages, metrics, skills, projects, experience and education. Change it there and every component picks it up.
 
 - **LED messages:** `ledFrames` takes up to two lines per message. The display sizes itself to the longest line. Visitors can step through them (tap or swipe the screen, the ◀ ▶ buttons, the arrow keys, or one of the message LEDs); a picked message stays up for `MANUAL_HOLD_MS` in `LedModule.tsx` before the sign carries on. On phones the sign re-wraps each message onto shorter lines (`PHONE_CHARS_PER_LINE`) so the LEDs are bigger, the controls share one row with the switch, and the game gets a taller portrait screen (`PHONE_GAME`). Switching between messages and the game fades the screen out, resizes it if needed, and fades it back in.
-- **Skills and work:** `skillGroups` holds the skill pads, grouped by area (set `wide: true` for a group that spans the full row). `projects` are the six featured cards; `builds` are the one-line entries in the "more builds" dropdown. Each lists the skill IDs it used: those decide which pads light up on hover, and which work lights up when a skill or a whole group (its count) is clicked. The groups fold open and closed and start closed; clicking a project opens the groups its skills are in.
+- **Skills and work:** `skillGroups` holds the topics and their skills, each with a short `about` in everyday words. A topic's `plain` words are for the search only. `projects` are the main projects and `builds` the smaller ones; each lists the skill IDs it used and shows up under every one of them, and all of them are under the "All projects" switch. `summary` says what it is, `result` is the line at the bottom of its box, `story` is what "Read more" opens, and `how` says how a skill was used there (add one per skill, e.g. `docker: "Runs my link service…"`). `when` is when it was done, and everything is listed newest first. Add `github` to show a "See it on GitHub" link (public repositories only).
 - **What I'm working on now:** `nowItems` holds the channels. A `counter` with `kind: "since"` counts months from a date (time in role); `kind: "until"` counts down to one (for something with an end date). They're worked out in the visitor's browser, so they stay current without redeploying.
 - **Probe readouts:** each metric has a `probe` block (what was measured, role, dates, and the `projectId` its "Trace it to the project" link jumps to).
 - **Case studies:** add an `href` to a project and a "Read case study →" link appears on its card.
@@ -67,7 +67,7 @@ src/
     Metrics.tsx        Impact test points (not on the page right now; swap it back in page.tsx)
     ProbeReadout.tsx   The multimeter readout that explains a probed number
     SevenSegment.tsx   A single seven-segment digit
-    SkillsAndWork.tsx  Grouped skill pads, featured cards and a "more builds" dropdown. Picking a skill doesn't scroll: the probe under the board lists the work that uses it, and its project links scroll to the card (stopping before Experience powers on). Picking a project card lights its skills without moving the page. While something is picked, a chip shows it (in the corner on desktop, along the bottom on phones): for a skill, ◀ ▶ (or ← →) step through every match and clicking its name lists them all; for a project, it jumps between the card and its lit skills. Escape clears it from anywhere
+    SkillsAndWork.tsx  Three steps: choose a topic, choose a skill, see how I used it. Each project is a labeled box whose story opens with "Read more". A search box jumps to a skill, and a collapsible list shows every skill
     Experience.tsx     Roles whose LEDs light in sequence when powered
     StickyHeader.tsx   Slim see-through bar with name, role and city that slides in once the header scrolls away
     HeaderMenu.tsx     The header's menu button below 1024px (MenuButton.tsx has the icon and close-on-Escape/outside-click logic)
@@ -85,7 +85,7 @@ src/
 A good order to read the code in if you're coming from Angular:
 
 1. **Server vs. client components.** Files are server components by default: rendered at build time, no JavaScript shipped. Files starting with `"use client"` (`SpineProvider`, `PoweredSection`, `LedDisplay`, `Metrics`, `Experience`, `SkillsAndWork`) run in the browser because they need state or effects. In Angular terms, everything is static until you opt in.
-2. **`useState`** holds data that re-renders the component when it changes: the LED's current frame, the counter's progress, the hovered project. It's like a component field that triggers change detection.
+2. **`useState`** holds data that re-renders the component when it changes: the LED's current frame, the counter's progress, the picked skill. It's like a component field that triggers change detection.
 3. **`useEffect`** runs side effects after render and returns a cleanup function, like `ngOnInit` + `ngOnDestroy` in one. See the timers in `LedDisplay`, the `IntersectionObserver` in `Metrics`, and the scroll listener in `TraceSvg`.
 4. **`useRef`** reaches a real DOM node (the SVG whose paths animate), like `@ViewChild`.
 5. **`useMemo` / `useCallback`** cache work between renders, like the LED layout math.
@@ -108,7 +108,7 @@ Flip the **MSG / GAME** switch under the LED display to play. Move with the mous
 - Every themed label sits above a plain-English heading.
 - Animations turn off when the visitor's OS asks for reduced motion, and every section shows fully powered.
 - The LED sign and seven-segment digits are decorative. The real text and numbers are in the page for screen readers.
-- Project cards are keyboard-focusable, and focusing one lights its skills just like hovering.
+- Skills, topics and project stories are all plain buttons, so everything works from the keyboard. Picking a skill from far down the page moves focus up to its answer.
 
 ## Ideas for next steps
 

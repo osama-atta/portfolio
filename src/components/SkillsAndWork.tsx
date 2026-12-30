@@ -8,7 +8,7 @@ import { SectionHeading } from "./SectionHeading";
 import { PoweredSection } from "./circuit/PoweredSection";
 import { POWER_LINE } from "./circuit/SpineProvider";
 
-type Skill = { id: SkillId; label: string; about: string; group: SkillGroupId; topic: string };
+type Skill = { id: SkillId; label: string; about: string; note?: string; group: SkillGroupId; topic: string };
 
 const SKILLS: Skill[] = skillGroups.flatMap((g) => g.skills.map((s) => ({ ...s, group: g.id, topic: `${g.label} ${g.plain}` })));
 const skillById = new Map(SKILLS.map((s) => [s.id, s]));
@@ -72,7 +72,7 @@ function Trace({ from, to, height }: { from: number; to: number; height: number 
       aria-hidden="true"
       viewBox={`0 0 36 ${height}`}
       preserveAspectRatio="none"
-      className="w-full overflow-visible max-lg:hidden [@media(min-height:780px)]:sticky [@media(min-height:780px)]:top-[114px]"
+      className="w-full overflow-visible max-lg:hidden [@media(min-height:790px)]:sticky [@media(min-height:790px)]:top-[114px]"
       style={{ height, marginTop: 34 }}
       fill="none"
       stroke="var(--color-copper)"
@@ -93,7 +93,7 @@ function Step({ n, title, last, pinned, className = "", children }: { n: number;
   return (
     <div
       className={`relative min-w-0 ${last ? "" : "max-lg:pb-[22px] max-lg:pl-[38px]"} ${
-        pinned ? "[@media(min-width:1024px)_and_(min-height:780px)]:sticky [@media(min-width:1024px)_and_(min-height:780px)]:top-20" : ""
+        pinned ? "[@media(min-width:1024px)_and_(min-height:790px)]:sticky [@media(min-width:1024px)_and_(min-height:790px)]:top-20" : ""
       } ${className}`}
     >
       {!last && <span aria-hidden="true" className="absolute -bottom-[13px] left-3 top-[13px] w-[2.5px] bg-copper lg:hidden" />}
@@ -238,11 +238,11 @@ function AllProjects({ open, onToggle, onPick }: { open: string[]; onToggle: (id
 }
 
 /**
- * Skills and Projects. A switch at the top chooses between "By skill" and "All 19 projects".
+ * Skills and Projects. A switch at the top chooses between "By skill" and "All projects".
  * By skill has three steps: choose a topic, choose a skill, see how I used it.
  * - The search box jumps straight to a skill. It also understands everyday words, like "website".
  * - Each project that used the skill is a labeled box. "Read more" opens its story, one at a time.
- * - "All 48 skills" at the bottom shows everything at once. It folds away: it starts open on
+ * - The list of all skills at the bottom shows everything at once. It folds away: it starts open on
  *   desktop and closed on phones, where it's long.
  * On desktop the topic and skill lists stay in view while the projects scroll past (if the window is tall enough to fit them).
  * A link to #project-<id> from anywhere on the page opens that project under "All projects".
@@ -514,7 +514,7 @@ export function SkillsAndWork() {
                     {skill.label}
                   </h4>
                   <p className="m-0 mb-4 mt-1 text-[16.5px] leading-normal text-soft">{skill.about}</p>
-                  {work.length === 0 && <p className="m-0 text-base leading-relaxed text-soft">It isn’t part of a project on this page yet.</p>}
+                  {work.length === 0 && <p className="m-0 text-base leading-relaxed text-soft">{skill.note ?? "It isn’t part of a project on this page yet."}</p>}
                   <ul className="m-0 flex list-none flex-col gap-3.5 p-0">
                     {shown.map((w) => (
                       <ProjectBox

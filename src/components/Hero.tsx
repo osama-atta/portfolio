@@ -1,4 +1,4 @@
-import { profile } from "@/data/content";
+import { keyNumbers, profile } from "@/data/content";
 import { withBasePath } from "@/lib/basePath";
 import { PowerBadge, PoweredSection } from "./circuit/PoweredSection";
 
@@ -12,6 +12,24 @@ function withBold(text: string) {
     ) : (
       part
     ),
+  );
+}
+
+/** My best results, right under the intro. Each one opens the project behind it. */
+function KeyNumbers() {
+  return (
+    <ul aria-label="Key results" className="m-0 mt-3 grid list-none grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-line-strong bg-line-strong p-0 lg:grid-cols-4">
+      {keyNumbers.map((n) => (
+        <li key={n.project} className="bg-panel">
+          <a href={`#project-${n.project}`} className="group flex h-full flex-col px-3.5 py-4 text-ink no-underline hover:bg-line sm:px-5 sm:py-5">
+            <span className="font-display text-[29px] font-bold leading-none text-copper sm:text-[38px]">{n.value}</span>
+            <span className="mt-2.5 text-base font-semibold leading-snug">{n.label}</span>
+            <span className="mb-3 mt-1 text-[14.5px] leading-snug text-muted">{n.detail}</span>
+            <span className="mt-auto text-[14.5px] font-semibold text-copper group-hover:underline">See how →</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -37,6 +55,7 @@ export function Hero() {
           View résumé
         </a>
       </div>
+      <KeyNumbers />
     </PoweredSection>
   );
 }

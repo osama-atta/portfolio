@@ -140,12 +140,14 @@ export const nowItems: NowItem[] = [
     counter: { kind: "since", year: 2025, month: 12, label: "MONTHS IN ROLE" },
   },
   {
-    id: "study",
-    channel: "School",
-    status: "IN PROGRESS",
-    title: "Artificial Intelligence Certificate",
-    detail: "Coursework at the University of Nebraska at Omaha, expected December 2026.",
-    counter: { kind: "until", year: 2026, month: 12, label: "MONTHS TO GO" },
+    id: "home",
+    channel: "At home",
+    status: "BUILDING",
+    title: "That looks tasty",
+    detail:
+      "A calorie tracker I built and use every day. Right now I'm working on its kitchen scale, an ESP32 build that already weighs, tares and calibrates on its own. Next is Wi-Fi, so a weight goes straight from the scale to the app.",
+    tags: ["ESP32", "FastAPI", "React", "Raspberry Pi"],
+    link: { href: "#project-that-looks-tasty", label: "See the project →" },
   },
 ];
 
@@ -164,6 +166,7 @@ export const skillGroups = [
       { id: "jms", label: "JMS" },
       { id: "rest", label: "REST APIs" },
       { id: "micro", label: "Microservices" },
+      { id: "python", label: "Python / FastAPI" },
     ],
   },
   {
@@ -203,6 +206,8 @@ export const skillGroups = [
       { id: "k8s", label: "Kubernetes" },
       { id: "linux", label: "Linux/Unix" },
       { id: "amplify", label: "AWS Amplify" },
+      { id: "docker", label: "Docker" },
+      { id: "tailscale", label: "Tailscale" },
     ],
   },
   {
@@ -220,10 +225,11 @@ export const skillGroups = [
     label: "Hardware",
     skills: [
       { id: "c", label: "Embedded C" },
-      { id: "mcu", label: "STM32 / ESP8266" },
+      { id: "mcu", label: "STM32 / ESP32 / ESP8266" },
       { id: "pcb", label: "PCB design" },
       { id: "mqtt", label: "MQTT / IoT" },
       { id: "nodered", label: "Node-RED" },
+      { id: "pi", label: "Raspberry Pi" },
     ],
   },
   {
@@ -311,16 +317,19 @@ export const projects: Project[] = [
     skills: ["ts", "angular", "html", "java", "lead", "mentor", "jdbc", "liquibase"],
   },
   {
-    id: "customer",
-    tag: "06 · Mobile & web · Customers",
-    title: "Customer-driven app improvements",
-    description: "Shipped customer-requested features and critical fixes across Android and web apps.",
-    result: "63% fewer support tickets year over year",
-    skills: ["android", "angular", "ts", "java", "stake", "agile", "jdbc", "liquibase"],
+    id: "that-looks-tasty",
+    tag: "06 · Personal · App + hardware",
+    title: "That looks tasty",
+    description:
+      "A calorie tracker that works like a daily budget. A phone app and a server on my Raspberry Pi log meals from a photo, a description or a barcode: Claude identifies the food, and the server does the math. The kitchen scale that goes with it is in progress.",
+    result: "The tracker I use every day",
+    skills: ["python", "rest", "react", "ts", "tailwind", "aiapps", "docker", "pi", "mcu"],
   },
 ];
 
 export const builds: Build[] = [
+  { id: "customer", title: "Customer-driven app improvements", note: "Requested features and critical fixes across Android and web; 63% fewer support tickets year over year", years: "2024–25", skills: ["android", "angular", "ts", "java", "stake", "agile", "jdbc", "liquibase"] },
+  { id: "go-links", title: "Private go links", note: "Self-hosted Tailscale's open-source golink in Docker on a Raspberry Pi, so short names like go/google work on all my devices", years: "2026", skills: ["docker", "tailscale", "pi", "linux"] },
   { id: "telemetry", title: "Telemetry microservices", note: "Java services collecting data from 10,000+ Android devices", years: "2023–24", skills: ["java", "micro", "android", "jdbc", "liquibase"] },
   { id: "on-call", title: "On-call reliability", note: "99.94% uptime across multiple products", years: "2023–24", skills: ["k8s", "linux", "own"] },
   { id: "github", title: "GitHub and GitHub Actions migration", note: "Led the move off GitLab and Jenkins without breaking releases", years: "2024–25", skills: ["git", "gha", "jenkins", "cicd", "lead"] },
@@ -343,6 +352,6 @@ export const experience = [
 ];
 
 export const education = [
-  { title: "Artificial Intelligence Certificate", detail: "University of Nebraska at Omaha · exp. Dec 2026" },
+  { title: "Artificial Intelligence Certificate", detail: "University of Nebraska at Omaha · Dec 2026" },
   { title: "B.S. Computer Engineering", detail: "University of Nebraska–Lincoln · 2023 · Minors in Math and CS" },
 ];

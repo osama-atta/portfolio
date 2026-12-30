@@ -54,7 +54,7 @@ export const metrics: Metric[] = [
   {
     id: "TP1",
     label: "Cost savings",
-    sub: "from analytics tools",
+    sub: "in one quarter",
     prefix: "$",
     suffix: "M",
     value: 4.6,
@@ -62,7 +62,7 @@ export const metrics: Metric[] = [
     probe: {
       mode: "USD · SAVED",
       measured:
-        "Two web apps on an Oracle database, Java/Spring back end and TypeScript/Angular front end that collect crew productivity metrics, so locomotives are properly utilized.",
+        "Money saved in one quarter across the whole railroad network, by an app that follows locomotives in the train yard and the crews assigned to them. Java/Spring back end, TypeScript/Angular front end, Oracle database.",
       role: "Project Engineer, Operations · Union Pacific",
       dates: "Oct 2024 – Dec 2025",
       projectId: "utilization",
@@ -145,7 +145,7 @@ export const nowItems: NowItem[] = [
     status: "BUILDING",
     title: "That looks tasty",
     detail:
-      "A calorie tracker built around AI. Snap a photo or describe a meal, and AI works out what's on the plate, then asks about what it can't see, like cooking oil. Two embedded devices will work alongside it: a kitchen scale that gives it real weights instead of guesses, and an e-ink fridge display that shows what's left of the day's budget. The scale already weighs on its own. Next is Wi-Fi, so it can talk to the app.",
+      "A calorie tracker built around AI. Snap a photo or describe a meal, and AI works out what's on the plate, then asks about what it can't see, like cooking oil. Two devices will work alongside it: a kitchen scale, so AI can use the food's real weight, and an e-ink display that shows the calories left for the day and the week, and whether I'm on track. The scale already weighs on its own. Next is Wi-Fi, so it can talk to the app.",
     tags: ["Claude AI", "ESP32", "E-ink display", "FastAPI", "React"],
     link: { href: "#project-that-looks-tasty", label: "See the project →" },
   },
@@ -272,55 +272,57 @@ export type Work = {
   href?: string; // add a link when the case study page exists
 };
 
-// The main projects.
+// The main projects. The wording comes from Osama's own notes, so check with him before changing what it claims.
 export const projects: Work[] = [
   {
     id: "ai-payments",
     title: "AI payment extraction",
-    summary: "Reads payment details out of customers' emails and applies them to what those customers owe. Anything unusual goes to a person to check.",
-    result: "5% more accurate than the old system",
+    summary: "Reads payment details from customers' emails and applies each payment to what that customer owes.",
+    result: "Processes 5% more payment emails without manual review",
     story: {
-      problem: "Payment details came in through customers' emails, and the old system got more of them wrong.",
-      action: "Built an app that reads the emails, applies the payments and asks a person to check anything unusual.",
+      problem: "Payment details arrive by email. The old system sometimes missed who a payment was from, or misread the amount when an email was formatted badly.",
+      action: "Worked on the Java services that send each email and its attachments to an AI scanner, read the results and apply the payment to the customer's account.",
     },
     skills: ["java", "spring", "rest", "aiapps", "openspec", "aidev", "jdbc", "liquibase"],
     how: {
-      java: "The app that reads the payment details is written in Java.",
-      spring: "The app that reads the payment details is built on Spring.",
-      aiapps: "Reads the payment details out of customers' emails.",
+      java: "Wrote services that send payment emails to be scanned, then apply the results.",
+      spring: "The Java services are built on it.",
+      aiapps: "Sends each payment email to an AI scanner and uses what it reads.",
       openspec: "Wrote down exactly what to build first, then built it with AI tools.",
-      aidev: "Built the app with the help of AI coding tools.",
+      aidev: "Built my part with the help of AI coding tools.",
     },
   },
   {
     id: "utilization",
     title: "Resource utilization platform",
-    summary: "Two web apps that track crew productivity, so expensive equipment gets put to its best use.",
-    result: "$4.6M saved",
+    summary: "Shows which locomotives in a train yard are working, which are sitting still, and why.",
+    result: "$4.6M saved in one quarter",
     story: {
-      problem: "Expensive equipment wasn't always put to its best use.",
-      action: "Built two web apps that track how productive crews are.",
+      problem: "Locomotives are expensive, and they weren't always put to their best use.",
+      action:
+        "Worked on an app that follows locomotives by GPS. It splits the yard into areas to tell which job a locomotive is doing and whether it's moving. I also worked on the part that matches crews to locomotives, where they can say why a train is stopped, like a lunch break or an emergency.",
     },
     skills: ["java", "spring", "ts", "angular", "oracle", "rest", "agile", "jdbc", "liquibase"],
     how: {
-      java: "Runs behind the scenes in both web apps.",
-      spring: "Runs behind the scenes in both web apps.",
-      angular: "Used for the screens of both web apps.",
-      oracle: "Stores the data behind both apps.",
+      java: "Runs the many services behind the app.",
+      spring: "The services behind the app are built on it.",
+      angular: "Used for the app's screens.",
+      oracle: "Stores the app's data.",
     },
   },
   {
     id: "marketing",
     title: "Self-service marketing data",
-    summary: "Lets the marketing team keep its own data up to date instead of filing requests for every change.",
-    result: "No more manual requests",
+    summary:
+      "Lets the marketing team create market dimensions themselves. Those are the ways they split up the market to measure it, like how much grain moves on a certain line.",
+    result: "Replaced a manual process",
     story: {
-      problem: "The marketing team had to file a request every time their data needed a change.",
-      action: "Built an app that lets them update it themselves and checks what they enter.",
+      problem: "Creating market dimensions used to be a manual process.",
+      action: "Built the app on my own. It works alongside a larger project, and the marketing team uses it today.",
     },
     skills: ["java", "spring", "ts", "angular", "oracle", "rest", "openspec", "aidev", "stake", "adopt", "jdbc", "liquibase"],
     how: {
-      openspec: "Wrote down exactly what to build first, then built it with AI tools.",
+      openspec: "Planned the work with it, so questions got answered before I started building.",
       aidev: "Built the app with the help of AI coding tools.",
       adopt: "I'm now recommending this way of building to other teams.",
     },
@@ -328,16 +330,17 @@ export const projects: Work[] = [
   {
     id: "finance-modernization",
     title: "Finance platform modernization",
-    summary: "Moved the apps that track money coming in and going out onto newer technology.",
+    summary: "Moved two apps that handle money coming in and going out onto newer technology.",
     result: "Known security problems fixed",
     story: {
-      problem: "The apps that track money coming in and going out ran on older technology.",
-      action: "Moved them onto newer versions and replaced outdated parts.",
+      problem: "The systems that track what customers owe and what the company pays ran on older technology.",
+      action:
+        "Moved two of the apps from Java 8 to Java 17 and onto Spring Boot. The hardest part was changing the order things happen in: some steps that used to wait for an answer now run in the background, and some now wait.",
     },
     skills: ["java", "spring", "jakarta", "maven", "jms", "jdbc", "liquibase"],
     how: {
-      java: "Moved the apps from Java 8 to Java 17.",
-      spring: "Moved the apps onto Spring Boot.",
+      java: "Moved two apps from Java 8 to Java 17.",
+      spring: "Moved two apps onto Spring Boot.",
       jakarta: "Moved the apps from the older Java standards to this one.",
       maven: "Cleaned up the setup files that put the apps together.",
       jms: "Replaced it with direct web calls between systems.",
@@ -346,33 +349,34 @@ export const projects: Work[] = [
   {
     id: "modernization",
     title: "Legacy apps rebuilt for today",
-    summary: "Led four interns who rebuilt two heavily used older apps.",
-    result: "Two busy apps now work on phones",
+    summary: "Led four interns who rebuilt two apps the company uses to track trains and train cars.",
+    result: "Both apps now work on phones, with a new design",
     story: {
-      problem: "Two heavily used apps were built on older technology.",
-      action: "Led four interns who rebuilt them.",
+      problem: "Two heavily used apps, one for train movements and one for train car movements, were built on older technology.",
+      action: "Led four interns through the rebuild. I planned the work, reviewed their code, taught them along the way and built some of it myself.",
     },
     skills: ["ts", "angular", "html", "java", "lead", "mentor", "jdbc", "liquibase"],
     how: {
       angular: "Rebuilt two older apps with it, so they work on phones.",
-      lead: "Led four interns who rebuilt two heavily used apps.",
-      mentor: "Guided four interns through rebuilding two apps.",
+      lead: "Planned the work and reviewed the code for a team of four interns.",
+      mentor: "Taught four interns as they rebuilt two apps.",
     },
   },
   {
     id: "that-looks-tasty",
     title: "That looks tasty",
-    summary: "A calorie tracker I built for myself. Take a photo of a meal and it works out the calories. A matching kitchen scale is in progress.",
+    summary: "A calorie tracker I built for myself. Describe a meal or take a photo, and AI helps work out the calories.",
     result: "I use it every day",
     story: {
-      problem: "I wanted counting calories to work like a daily budget.",
-      action: "Built a phone app and a server that log a meal from a photo, a description or a barcode.",
+      problem: "I wanted a calorie tracker I could give more context about my meals, and build my own devices for.",
+      action:
+        "Built a phone app and a server that log a meal from a photo, a description or a barcode. My goal is for AI to use the photo, the description and the food's weight together. The kitchen scale already weighs on its own, and connecting it is next. After that comes an e-ink display that shows the calories left for the day and the week, and whether I'm on track.",
     },
     skills: ["python", "rest", "react", "ts", "tailwind", "aiapps", "docker", "pi", "mcu"],
     how: {
       python: "Wrote the app's server, which keeps the food log and does the math.",
       rest: "Connects the phone app to its server.",
-      react: "Built the screens of the phone app.",
+      react: "Built the screens of the phone app with React.",
       ts: "Wrote the code behind the phone app.",
       tailwind: "Styled the phone app.",
       aiapps: "Claude works out what the food is from a photo or a description.",
@@ -388,7 +392,7 @@ export const builds: Work[] = [
   {
     id: "customer",
     title: "Customer-driven app improvements",
-    summary: "Added features people asked for and fixed critical problems, on Android and the web.",
+    summary: "Improved the screens and fixed data problems in Android and web apps, based on what customers asked for.",
     result: "63% fewer support tickets in a year",
     skills: ["android", "angular", "ts", "java", "stake", "agile", "jdbc", "liquibase"],
   },
@@ -407,7 +411,8 @@ export const builds: Work[] = [
   {
     id: "telemetry",
     title: "Telemetry microservices",
-    summary: "Collects information from more than 10,000 Android devices.",
+    summary: "Monitors the Android devices that conductors and engineers use on locomotives. Other apps use the information too.",
+    result: "More than 10,000 devices connected",
     skills: ["java", "micro", "android", "jdbc", "liquibase"],
     how: {
       java: "Services that collect information from more than 10,000 Android devices.",
@@ -417,94 +422,102 @@ export const builds: Work[] = [
   {
     id: "on-call",
     title: "On-call reliability",
-    summary: "Helped keep several products running 99.94% of the time.",
+    summary: "When something broke, I found the cause. If it was ours, my team fixed it. If it came from another system, I let that team know.",
+    result: "Products running 99.94% of the time",
     skills: ["k8s", "linux", "own"],
     how: {
-      own: "Helped keep several products running 99.94% of the time.",
+      own: "Found the cause when something broke, then got it to the team that could fix it.",
     },
   },
   {
     id: "github",
     title: "GitHub and GitHub Actions migration",
-    summary: "Led a move to new tools for storing and releasing code, without breaking any releases.",
-    skills: ["git", "gha", "jenkins", "cicd", "lead"],
+    summary: "Led my team's move to GitHub, and from Jenkins to GitHub Actions for testing and releases, working with DevOps.",
+    result: "Everything still passed its checks after the move",
+    skills: ["git", "gha", "jenkins", "cicd", "lead", "xteam"],
     how: {
-      git: "Led the move of our code from GitLab to GitHub.",
-      gha: "Led the move to it for testing and releasing code.",
-      jenkins: "Led the move away from it, without breaking any releases.",
-      lead: "Led the move to new tools for storing and releasing code.",
+      git: "Led the move of my team's code to GitHub.",
+      gha: "Led my team's move to it for testing and releases.",
+      jenkins: "Led my team's move off it.",
+      cicd: "Made sure everything still passed its checks after the move.",
+      lead: "Led my team's move to new tools for storing and releasing code.",
+      xteam: "Worked with the DevOps team on the move.",
     },
   },
   {
     id: "boards",
     title: "Microcontroller boards",
-    summary: "Designed circuit boards and wrote the code that runs on them.",
+    summary: "Two circuit boards I designed, soldered and programmed at university. One takes a photo and sends it over Wi-Fi to the other one's screen.",
     skills: ["c", "mcu", "pcb"],
     how: {
-      c: "Wrote the code that runs on the boards.",
-      mcu: "Designed two boards, each around a different chip.",
-      pcb: "Designed the layout of the boards.",
+      c: "Wrote the code that runs on both boards.",
+      mcu: "An STM32 chip runs the camera board, which also has GPS, a distance sensor and Wi-Fi.",
+      pcb: "Designed both boards, had them made and soldered the parts on.",
     },
   },
   {
-    id: "ux",
-    title: "UX improvement initiative",
-    summary: "Work to make software easier to use. Usage went up 15%, and I mentored an intern.",
-    skills: ["angular", "html", "mentor"],
+    id: "work-order-fixes",
+    title: "Work-order correction app",
+    summary: "Rebuilt the app people use to fix mistakes in work orders, moving it from AngularJS to modern Angular. I also mentored an intern.",
+    result: "Usage went up 15%",
+    skills: ["angular", "ts", "js", "html", "mentor"],
     how: {
+      angular: "Rebuilt an older AngularJS app with it.",
+      ts: "Moved an older app's code over to it.",
       mentor: "Mentored an intern working on making software easier to use.",
     },
   },
   {
     id: "ai-tools",
     title: "AI developer tools rollout",
-    summary: "Rolled out AI tools for developers. The whole company adopted them later.",
+    summary: "Tested AI coding tools and wrote guides for using them. The whole company adopted the tools later.",
     skills: ["aidev", "adopt"],
     how: {
-      aidev: "Rolled out AI coding tools that the whole company adopted later.",
-      adopt: "Rolled out AI tools that the whole company adopted later.",
+      aidev: "Tested AI coding tools that the whole company adopted later.",
+      adopt: "Wrote guides that helped other developers start using AI tools.",
     },
   },
   {
     id: "payroll",
     title: "Off-cycle payroll workflow",
-    summary: "Lets people submit, review and approve payments outside the normal pay schedule.",
+    summary: "Lets people request payments outside the normal pay schedule, and lets admins approve them.",
+    story: {
+      problem: "These requests were handled by hand, over email.",
+      action: "Built an app with two sides: one where people submit a request, and one where admins approve it.",
+    },
     skills: ["java", "spring", "angular", "stake", "jdbc", "liquibase"],
   },
   {
     id: "netcontrol",
     title: "Mainframe-to-API cutover",
-    summary: "Represented my team in a company-wide move off an older central computer system.",
-    skills: ["rest", "xteam"],
+    summary:
+      "Watched over the systems while the company moved off an older central computer. I was the person to contact if anything went wrong with the work-order app.",
+    skills: ["xteam"],
     how: {
-      xteam: "Represented my team in a company-wide move to newer systems.",
-    },
-  },
-  {
-    id: "angular-migration",
-    title: "AngularJS to Angular migration",
-    summary: "Moved an older web app to newer technology, so it's faster and easier to look after.",
-    skills: ["angular", "ts", "js"],
-    how: {
-      angular: "Moved an older app to a newer version of Angular.",
-      ts: "Moved an older app's code over to it.",
+      xteam: "Point of contact for the work-order app during a company-wide move.",
     },
   },
   {
     id: "work-orders",
     title: "Mobile work-order app",
-    summary: "A work-order app for phones, with automatic checks covering 80% of the code.",
+    summary: "Train conductors and engineers use it to report the work they've finished. I maintained the app, wrote tests for it and fixed problems as they came in.",
+    result: "Tests cover 80% of the code",
     skills: ["java", "spring", "angular", "junit", "testng", "jasmine", "agile", "jdbc", "liquibase"],
     how: {
-      junit: "Part of the automatic checks that cover 80% of the app's code.",
-      testng: "Part of the automatic checks that cover 80% of the app's code.",
-      jasmine: "Part of the automatic checks that cover 80% of the app's code.",
+      junit: "Wrote automatic checks for the app. Together they cover 80% of its code.",
+      testng: "Wrote automatic checks for the app. Together they cover 80% of its code.",
+      jasmine: "Wrote automatic checks for the app. Together they cover 80% of its code.",
     },
   },
   {
     id: "thermal",
     title: "Thermal water storage system",
-    summary: "A connected water storage system that reports live data.",
+    summary: "My university capstone project: a system that saves heat in water during the day to warm a small house at night. I built all the software.",
+    story: {
+      problem: "A small house that runs on renewable energy still needs heat at night, when there's little power.",
+      action:
+        "Built all the software on a team of four. It reads 15 temperature sensors, picks one of four modes, runs the pumps and valves, and shows everything on a live dashboard.",
+    },
     skills: ["c", "mcu", "mqtt", "nodered", "mysql"],
     how: {
       c: "Reads 15 temperature sensors and decides how the pumps and valves run.",

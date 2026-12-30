@@ -239,7 +239,7 @@ function AllProjects({ onPick }: { onPick: (id: SkillId) => void }) {
 }
 
 /**
- * Skills and Projects. A switch at the top chooses between "By skill" and "All 20 projects".
+ * Skills and Projects. A switch at the top chooses between "By skill" and "All 19 projects".
  * By skill has three steps: choose a topic, choose a skill, see how I used it.
  * - The search box jumps straight to a skill. It also understands everyday words, like "website".
  * - Each project that used the skill is a labeled box. "Read more" opens its story, one at a time.

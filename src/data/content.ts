@@ -152,6 +152,7 @@ export const nowItems: NowItem[] = [
 ];
 
 // Skills, grouped by topic. `plain` holds everyday words for a topic: they aren't shown, but the search finds them.
+// `note` is for a skill that isn't part of a project here: it says where I used it.
 // `about` says what each skill is, in words anyone can follow. How a skill was used is on the work itself (see `how` below).
 export const skillGroups = [
   {
@@ -200,6 +201,7 @@ export const skillGroups = [
     plain: "testing & releases",
     skills: [
       { id: "junit", label: "JUnit / Mockito", about: "Automatic checks for Java code." },
+      { id: "robot", label: "Robot Framework / Playwright", about: "Tools that test software automatically, the way a person would use it." },
       { id: "testng", label: "TestNG", about: "Another tool for checking Java code." },
       { id: "jasmine", label: "Jasmine", about: "Automatic checks for web code." },
       { id: "git", label: "Git", about: "Keeps the full history of a project's code." },
@@ -221,7 +223,7 @@ export const skillGroups = [
       { id: "aiapps", label: "AI integration", about: "Adding AI features to a product." },
       { id: "openspec", label: "Spec-driven dev (OpenSpec)", about: "Writing down exactly what to build before AI helps build it." },
       { id: "aidev", label: "AI-assisted dev", about: "Using AI tools to write software." },
-      { id: "pytorch", label: "Python / PyTorch", about: "A toolkit for training AI models." },
+      { id: "pytorch", label: "Python / PyTorch", about: "A toolkit for training AI models.", note: "I used it in class for my AI certificate at the University of Nebraska at Omaha." },
     ],
   },
   {
@@ -306,6 +308,21 @@ export const projects: Work[] = newestFirst([
       docker: "Packs the app and its server together, so they run on my Raspberry Pi.",
       pi: "The app's server runs on one.",
       mcu: "An ESP32 chip runs the kitchen scale I'm building.",
+    },
+  },
+  {
+    id: "qa-automation",
+    title: "FinTech QA automation",
+    summary: "Automatically tests the FinTech team's software to make sure it works. I built it on my own.",
+    result: "In use across thousands of code repositories",
+    story: {
+      problem: "Finance software has to be checked carefully before people rely on it, and that process wasn't fully automated.",
+      action: "Built a project that automates the whole QA (quality assurance) process, using Robot Framework and Playwright. I built it on my own, and it's in use today.",
+    },
+    when: { from: "2025-12" },
+    skills: ["robot"],
+    how: {
+      robot: "Built the automated tests that run the FinTech QA process.",
     },
   },
   {

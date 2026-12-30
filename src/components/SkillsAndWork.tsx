@@ -46,12 +46,6 @@ function findSkills(query: string): Skill[] {
   });
 }
 
-/** The best skill to show a project under: one that says how it was used, as near the top of the list as possible. */
-function skillFor(work: Work): SkillId {
-  const place = (id: SkillId) => (work.how?.[id] ? 0 : 100) + workFor(id).indexOf(work);
-  return work.skills.reduce((best, id) => (place(id) < place(best) ? id : best));
-}
-
 /** Runs once React has painted, so whatever just opened can be measured. */
 const afterPaint = (fn: () => void) => requestAnimationFrame(() => requestAnimationFrame(fn));
 
@@ -143,7 +137,7 @@ function ProjectBox({ work, skill, open, onToggle, onPick }: { work: Work; skill
   const bodyId = `story-${work.id}`;
 
   return (
-    <li id={skill && `project-${work.id}`} className="scroll-mt-20 overflow-hidden rounded-[10px] border border-line-strong bg-pad">
+    <li data-project={work.id} tabIndex={-1} className="overflow-hidden rounded-[10px] border border-line-strong bg-pad">
       <Title className="m-0 bg-line px-4 py-3 font-display text-xl font-bold leading-tight sm:px-[18px] sm:text-[22px]">{work.title}</Title>
       <div className={`px-4 pt-3.5 sm:px-[18px] ${canOpen || work.github ? "pb-2" : "pb-3.5"}`}>
         <div id={bodyId}>
@@ -218,8 +212,7 @@ function ProjectBox({ work, skill, open, onToggle, onPick }: { work: Work; skill
 }
 
 /** Every project, without choosing a skill first. Several can be open at once, so nothing above a box closes and moves it. */
-function AllProjects({ onPick }: { onPick: (id: SkillId) => void }) {
-  const [open, setOpen] = useState<string[]>([]);
+function AllProjects({ open, onToggle, onPick }: { open: string[]; onToggle: (id: string) => void; onPick: (id: SkillId) => void }) {
   const list = (title: string, items: Work[]) => (
     <div>
       <h3 className="m-0 mb-3.5 text-[17px] font-semibold text-copper">{title}</h3>
@@ -229,7 +222,7 @@ function AllProjects({ onPick }: { onPick: (id: SkillId) => void }) {
             key={w.id}
             work={w}
             open={open.includes(w.id)}
-            onToggle={() => setOpen((ids) => (ids.includes(w.id) ? ids.filter((id) => id !== w.id) : [...ids, w.id]))}
+            onToggle={() => onToggle(w.id)}
             onPick={onPick}
           />
         ))}
@@ -252,10 +245,11 @@ function AllProjects({ onPick }: { onPick: (id: SkillId) => void }) {
  * - "All 48 skills" at the bottom shows everything at once. It folds away: it starts open on
  *   desktop and closed on phones, where it's long.
  * On desktop the topic and skill lists stay in view while the projects scroll past (if the window is tall enough to fit them).
- * A link to #project-<id> from anywhere on the page opens that project here.
+ * A link to #project-<id> from anywhere on the page opens that project under "All projects".
  */
 export function SkillsAndWork() {
   const [view, setView] = useState<"skill" | "all">("skill");
+  const [openInAll, setOpenInAll] = useState<string[]>([]); // projects opened in "All projects"
   const [skillId, setSkillId] = useState<SkillId>("java");
   const [query, setQuery] = useState("");
   const [openWork, setOpenWork] = useState<string | null>(null);
@@ -324,22 +318,23 @@ export function SkillsAndWork() {
     });
   };
 
-  // Links to #project-<id> ("See the project" in the Now section, or a shared link): show the
-  // project under a skill that used it, open its story and scroll to it. Clicks are handled as well
-  // as hash changes, because clicking the same link twice doesn't change the hash.
+  // Links to #project-<id> ("See the project" in the Now section, or a shared link): switch to "All projects",
+  // open the project and scroll to the start of this section, or to the project if it's too far down to
+  // see from there. Boxes have no matching id, so the browser doesn't jump there first. Clicks are handled
+  // as well as hash changes, because clicking the same link twice doesn't change the hash.
   useEffect(() => {
     const go = (hash: string) => {
       const target = allWork.find((w) => hash === `#project-${w.id}`);
       if (!target) return;
-      const id = skillFor(target);
-      setView("skill");
-      show(id);
-      setQuery("");
-      setShowAll(workFor(id).indexOf(target) >= FIRST_SHOWN);
-      setOpenWork(target.id);
+      setView("all");
+      setOpenInAll((ids) => (ids.includes(target.id) ? ids : [...ids, target.id]));
       afterPaint(() => {
-        const box = document.getElementById(`project-${target.id}`);
-        if (box) scrollBelowHeader(box);
+        const section = document.getElementById("work");
+        const box = section?.querySelector<HTMLElement>(`[data-project="${target.id}"]`);
+        if (!section || !box) return;
+        box.focus({ preventScroll: true });
+        const down = box.getBoundingClientRect().top - section.getBoundingClientRect().top;
+        scrollBelowHeader(down + HEADER_SPACE < window.innerHeight * 0.75 ? section : box);
       });
     };
     const onHash = () => go(window.location.hash);
@@ -355,7 +350,7 @@ export function SkillsAndWork() {
       window.removeEventListener("hashchange", onHash);
       document.removeEventListener("click", onClick);
     };
-  }, [show]);
+  }, []);
 
   const topicY = rowY(skillGroups.findIndex((g) => g.id === group.id));
   const skillY = rowY(group.skills.findIndex((s) => s.id === skillId));
@@ -403,7 +398,11 @@ export function SkillsAndWork() {
       </div>
 
       {view === "all" ? (
-        <AllProjects onPick={pickFromProjects} />
+        <AllProjects
+          open={openInAll}
+          onToggle={(id) => setOpenInAll((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]))}
+          onPick={pickFromProjects}
+        />
       ) : (
         <>
           {/* Search */}

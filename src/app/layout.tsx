@@ -7,10 +7,18 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 
+const title = "Osama Atta · Full-stack software engineer in Omaha, NE, USA";
+const description =
+  "Osama Atta is a full-stack software engineer in Omaha, Nebraska, USA who builds the whole tech stack, AI included: Java/Spring, TypeScript/Angular, databases and AI-powered apps.";
+
 export const metadata: Metadata = {
-  title: "Osama Atta · Full-stack software engineer in Omaha, NE, USA",
-  description:
-    "Osama Atta is a full-stack software engineer in Omaha, Nebraska, USA who builds the whole tech stack, AI included: Java/Spring, TypeScript/Angular, databases and AI-powered apps.",
+  metadataBase: new URL("https://oatta.dev"),
+  title,
+  description,
+  // What LinkedIn, messages and other apps show for a shared link. The picture is opengraph-image.png in this folder,
+  // the site's chip logo, name and role (1200×630). Next.js adds its tags by itself.
+  openGraph: { type: "website", url: "/", siteName: "Osama Atta", title, description },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export const viewport: Viewport = {
